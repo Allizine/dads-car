@@ -1,7 +1,7 @@
 dadscar-update
-15
+16
 5
-5711dcabf4ed4506980541e62a0e9a099ee199d949f8780b6562705611e5982ea917a00bc4cebfe2451507a47c72c2e2b779077b2f8d481aaa9442ba683c20846fbd863b0387ec7afd061c0c8a515cbba1525b2d85f87105ee78aec882e3a3aff0693387604419ea3cbd1d1018b3dd3f5122fff6b9ea1a0936028a70699ec43686c04d1629192f5008ba4c06b6c04d8b24aa47e3a9c185e87ebf43521f486b538ec82da2a39711dde971b1c0a4d0255cfa2f495a6a83e8a024c756f660d142fe64beb248869a2bc8bacc819dc54e788fde5ef5202670a5848da1cf63adf8254228cd4abd52d03fa09e26830b9e6f5b8f573a491c352a997fbbab23b99c7f04fddcf0ae23afbdd6781444e1b84e7570e3b566cdf32f9f4fb30c441734267737b2cea5629408396e7340a760ee467b3dfa742924850b83ea71787ad8cdcead26cb8dc6ec7771227e8849c6f282f88710981ca7489adea714763248fda77c8f2e1157bdbf6b3eb3c45e2d82a52b9cacd3b25b2311e5971458b8b8facc544f46895c
+72402d83821e9818ebbfcd759c8c1405d88cdb790b99b2223e3484c50a991618ff9b0cc746f93fb56e498299f2931bb5f91bdf383b64c946ea0e0828b6c312a878d1af2f6ad341e069f27f2529299d03a4918f5d95005b92d0e077ac6d1d25857439a3f1f56b2b558afb9cc17e000cc74a66124cd4832bdae3d39a094d14e692beb96512ff2f4fd40f8479f87a97368d578b8071fbe5e07e3a5717db88fc6813fba5da2350e401faafa717d71cde3c17aefae40203dc1d9e90b2f88443bbddec3a30aab04b9cc54a5d25653cb89c59d54c950ca59781c28c7533d1d7678f91ccbeca3ee79353385ebd9e3fa0f0889205b1f32be344a53d741f7f94a40232f0585a495371f159ba213fa6c0affbff5db19545e586827dd54a2e5ee75edc78cad18c0273b42fae21b3b90a1b3d78867e2c069ce27d19be9202039ba5ffb8bc742dbd8e9278d8eb8cd58ec8a6de12840b44598e980e4e51576420006826c0c8aaec51b227ebb5f603848bef079663a04ca9ddd2a0b1fa3838ed1af8e0af5418eea7
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -180,6 +180,21 @@ body.aurora{--bg:#050b14;--s1:#0c1822;--s2:rgba(150,225,215,.1);--s3:#174138;--l
 .aurora .floor i,.aurora .cell i{background:linear-gradient(90deg,#7c5cd6,#8ef0c8 88%,#e8fff6)}.aurora .floor i{box-shadow:0 0 18px rgba(110,240,190,.6),0 0 70px 10px rgba(124,92,214,.36)}.aurora .floor.low i{background:var(--bad);box-shadow:0 0 18px #f09a8eb0}
 .aurora #clock .stats div+div{border-color:rgba(200,240,235,.3)}.aurora #clock .stats,.aurora #clock .day{text-shadow:0 1px 10px rgba(3,10,18,.8)}
 
+/* Beacon: a calm computer. Dark glass, swept corners, amber for limits */
+body.beacon{--bg:#030d12;--s1:#08191f;--s2:rgba(134,232,244,.09);--s3:#0f4651;--line:rgba(134,232,244,.2);--mut:#9dbcc3;--tx:#f0fcff;--bad:#ff9678}
+.beacon .panel,.beacon .t,.beacon .mapcard,.beacon .box{background:linear-gradient(150deg,rgba(18,62,74,.62),rgba(5,20,27,.86) 55%);border:1px solid rgba(134,232,244,.26);border-radius:5px 24px 5px 24px}
+.beacon .mapcard,.beacon .box{background:#07191f}
+.beacon .t{border-radius:4px 18px 4px 18px}.beacon .key,.beacon nav button,.beacon .dial button,.beacon .alert,.beacon .alert button,.beacon .now,.beacon .tires div{border-radius:4px 14px 4px 14px}
+.beacon .t.on,.beacon .key.on,.beacon .key.go{background:var(--acc)}.beacon .t.busy,.beacon .key.busy{background:var(--s3)}
+.beacon .range,.beacon #clock time{background:linear-gradient(#fff 30%,#86e8f4);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 20px rgba(60,200,225,.32))}
+.beacon .floor{display:none}.beacon .tl .lockb{display:none}
+#voice{display:block;width:calc(100% - 12px);height:72px;margin:0 6px 6px}
+#voice2{display:block;width:min(70%,900px);height:min(11vh,96px);margin-top:3.5vh}
+.beacon .tl{max-width:72%}#brief{color:#c9e4e9;font-size:21px;margin-top:6px;line-height:1.35}
+.beacon #clock .stats{margin-top:3vh}.beacon #clock .say{margin-top:2vh}
+.beacon #clock time{font-size:min(28vw,42vh)}
+.beacon .cell i{background:linear-gradient(90deg,#0f6d80,var(--acc))}.beacon .cell u{background:#ffc266}
+
 /* Motion: only when a screen opens, or in reply to a touch */
 .t,.key,nav button,.ring,.dial button,.alert button{transition:transform .14s ease-out,background-color .18s}
 .t:active,.key:active,nav button:active,.ring:active,.dial button:active,.alert button:active{transform:scale(.955)}
@@ -209,11 +224,11 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 .mapcard{position:absolute;left:20px;bottom:20px;width:380px;max-width:calc(100% - 40px);background:rgba(16,16,18,.93);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #000c}.mapcard .two{margin-top:10px}.mapcard h1{font-size:32px}.mapcard p{margin-top:4px;color:var(--mut)}
 .bars{display:block;width:100%;touch-action:none}.bars text{fill:var(--mut);font:600 14px Manrope,sans-serif}
 .tires{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:10px}.tires div{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--mut);font-size:16px}.tires b{display:block;font:800 32px/1.1 RedHat,sans-serif;letter-spacing:-.03em;color:var(--tx)}.tires b small{font-size:.5em;margin-left:.2em;letter-spacing:0}.tires .low{background:var(--acc);color:var(--ink)}.tires .low b{color:var(--ink)}
-.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=beacon]{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(134,232,244,.34) 5px 7px) 0 50%/100% 40% no-repeat,#06313b;background-clip:padding-box;color:#e8fcff;text-shadow:0 0 5px #06313b,0 0 5px #06313b}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
 .tl .badge.act{background:var(--acc);color:var(--ink);padding:9px 18px;margin-left:4px}
-@media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
+@media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#brief{font-size:17px;margin-top:3px}#voice{height:46px;margin-bottom:4px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
 @media (orientation:portrait){.mapfull{margin:-4px -20px -16px;border-radius:0}#clock time{font-size:32vw}#clock .stats div{padding:0 24px}}
-@media (min-width:1700px){.ready{font-size:120px}#clock .stats b{font-size:72px}#clock .stats{font-size:28px}#clock .day{font-size:44px}.mapcard{width:560px;padding:30px}.mapcard h1{font-size:46px}.tires b{font-size:48px}.tires div,.sws button{font-size:21px}.sws button{height:90px}.rules button,.rules b{font-size:23px}.alert b{font-size:28px}.alert span,.alert button{font-size:22px}}
+@media (min-width:1700px){#brief{font-size:30px}#voice{height:110px}.ready{font-size:120px}#clock .stats b{font-size:72px}#clock .stats{font-size:28px}#clock .day{font-size:44px}.mapcard{width:560px;padding:30px}.mapcard h1{font-size:46px}.tires b{font-size:48px}.tires div,.sws button{font-size:21px}.sws button{height:90px}.rules button,.rules b{font-size:23px}.alert b{font-size:28px}.alert span,.alert button{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -356,6 +371,32 @@ function flow(now){
     x.globalAlpha = Math.max(.3, Math.min(1, .76 + .15 * Math.sin(u * 3.4 - t * .7) + .1 * Math.sin(u * 27 + t * 1.1) + .07 * Math.sin(u * 63 - t * 1.7)));
     x.drawImage(strip, Math.round(11.5 + 11.5 * Math.sin(u * 6 + t * .23)), 0, 1, 160, i, y - h * .74, 1, h * .84); }
 }
+/* Beacon only: an assistant that sums up the car in a sentence, and a voice wave that is also the battery bar */
+function greeting(){ var h = new Date().getHours(); return h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening'; }
+function brief(){
+  var c = part('charge_state'), v = part('vehicle_state'), o = openThings(), b = c.battery_level == null ? '' : c.battery_level + '%';
+  if (driving()) return 'The car is on the road' + (b ? ' with ' + b + ' battery.' : '.');
+  return 'The car is ' + (v.locked == null ? 'parked' : v.locked ? 'locked' : 'unlocked') + (c.charging_state === 'Charging' ? ' and charging.' + (c.minutes_to_full_charge ? ' It will be ready at ' + readyAt() + '.' : '') : plugged() ? ' and plugged in' + (b ? ', with the battery at ' + b : '') + '.' : b ? '. The battery is at ' + b + ' and not plugged in.' : ' and not plugged in.') + (o ? ' Check ' + o + '.' : '');
+}
+/* Types the sentence out once when the screen opens */
+function typeOut(){
+  var e = $('brief'); if (!e) return; var full = e.textContent, n = 0; e.setAttribute('aria-label', full); e.innerHTML = '<span></span><span style="opacity:0"></span>';
+  (function next(){ if (!e.isConnected) return; n = Math.min(full.length, n + 2); e.firstChild.textContent = full.slice(0, n); e.lastChild.textContent = full.slice(n); if (n < full.length) setTimeout(next, 32); })();
+}
+var speaking = false, lastWave = 0;
+function speak(){ if (!speaking) { speaking = true; requestAnimationFrame(wave); } }
+function wave(now){
+  if (P.theme !== 'beacon') { speaking = false; return; }
+  requestAnimationFrame(wave); if (!visible || now - lastWave < 45) return; lastWave = now;
+  var c = $(S.clockOn ? 'voice2' : 'voice'); if (!c || !c.clientWidth) return;
+  if (c.width !== c.clientWidth || c.height !== c.clientHeight) { c.width = c.clientWidth; c.height = c.clientHeight; }
+  var x = c.getContext('2d'), w = c.width, h = c.height, t = Date.now() / 1000 % 86400, n = Math.floor(w / 11), cs = part('charge_state'), lvl = (+cs.battery_level || 0) / 100, lim = (+cs.charge_limit_soc || 100) / 100, low = lvl <= .2, rgb = low ? '255,150,120' : '134,232,244', quick = cs.charging_state === 'Charging' ? 1.5 : 1;
+  x.clearRect(0, 0, w, h); x.lineCap = 'round'; x.lineWidth = 4;
+  for (var i = 0; i < n; i++) { var u = (i + .5) / n, on = u <= lvl, X = u * w, T = t * quick,
+      swell = .3 + .7 * Math.pow(Math.sin(u * 6.5 - T * 1.1 + Math.sin(T * .31)), 2), a = Math.min(1, swell * (.62 + .48 * Math.sin(u * 47 + T * 2.6) * Math.sin(u * 19 - T * 1.7)) + .06), H = on ? Math.max(3, a * (h - 10)) : 0;
+    x.strokeStyle = on ? 'rgba(' + rgb + ',' + (.6 + .4 * a).toFixed(2) + ')' : 'rgba(150,200,210,.26)'; x.beginPath(); x.moveTo(X, h / 2 - H / 2); x.lineTo(X, h / 2 + H / 2 + .01); x.stroke(); }
+  x.strokeStyle = '#ffc266'; x.lineWidth = 3; x.beginPath(); x.moveTo(Math.min(w - 2, lim * w), 4); x.lineTo(Math.min(w - 2, lim * w), h - 4); x.stroke();
+}
 function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'blueprint' ? drafting() : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
 function chargeLine(){ var c = part('charge_state'); return c.charging_state === 'Charging' ? 'Charging to ' + (c.charge_limit_soc || 100) + '%, ' + (c.minutes_to_full_charge ? 'ready at ' + readyAt() : 'almost done') : c.charging_state === 'Complete' ? 'Finished charging' : plugged() ? 'Plugged in, not charging' : 'Not plugged in'; }
 function draw(){
@@ -371,7 +412,7 @@ function draw(){
     if (!S.st && S.tab !== 'settings') html += S.error ? '<div style="max-width:320px">' + key('refresh','Try again','','mid') + '</div>' : '<h1 style="margin:auto">Reaching the car…</h1>';
     else html += alertStrip() + VIEWS[S.tab]();
   }
-  $('main').className = S.enter ? 'enter' : ''; $('main').innerHTML = html; $('main').scrollTop = top; if (S.enter) countUp(); S.enter = false; drawClock();
+  $('main').className = S.enter ? 'enter' : ''; $('main').innerHTML = html; $('main').scrollTop = top; if (S.enter) { countUp(); if (P.theme === 'beacon') typeOut(); } S.enter = false; drawClock();
   if (keep && $('token')) { $('token').value = keep; $('token').setSelectionRange(caret, caret); $('token').scrollLeft = $('token').scrollWidth; }
   if (f) { var e = document.querySelector('[data-act="' + f + '"]'); if (e && !e.disabled) e.focus(); }
 }
@@ -379,10 +420,10 @@ var VIEWS = {
   car:function(){
     var c = part('charge_state'), v = part('vehicle_state'), k = part('climate_state'), d = driving(), o = openThings(), known = v.locked != null;
     var at = c.timestamp || part('drive_state').timestamp || S.fetched, w = windowsOpen();
-    return '<div class="home"><section class="stage"><div class="tl"><h1>' + esc(carName()) + '</h1><div class="badge ' + (d ? 'on' : known && !v.locked ? 'hot' : 'on') + '">' + (d ? ico('car') + 'Driving' : !known ? 'Lock unknown' : v.locked ? ico('lock') + 'Locked' : ico('unlock') + 'Unlocked') + '</div>' + (S.demo ? ' <div class="badge">Demo</div>' : '') + '</div>' +
+    return '<div class="home"><section class="stage"><div class="tl">' + (P.theme === 'beacon' ? '<h1>' + greeting() + '</h1><p id="brief">' + esc(brief()) + '</p>' : '<h1>' + esc(carName()) + '</h1>') + '<div class="badge lockb ' + (d ? 'on' : known && !v.locked ? 'hot' : 'on') + '">' + (d ? ico('car') + 'Driving' : !known ? 'Lock unknown' : v.locked ? ico('lock') + 'Locked' : ico('unlock') + 'Unlocked') + '</div>' + (S.demo ? ' <div class="badge">Demo</div>' : '') + '</div>' +
       '<div class="tr temps"><span>Inside</span><b>' + deg(k.inside_temp) + '</b><span>Outside</span><b>' + deg(k.outside_temp) + '</b></div>' +
       '<div class="heroes"><div class="range">' + num(dist(c.battery_range)) + '<small>' + du() + '</small></div>' + healthRing() + '</div>' +
-      '<div><div class="floor' + (c.battery_level <= 20 ? ' low' : '') + (c.charging_state === 'Charging' ? ' chg' : '') + '"><i style="width:' + (+c.battery_level || 0) + '%"></i><u style="left:' + (+c.charge_limit_soc || 100) + '%"></u></div>' +
+      '<div>' + (P.theme === 'beacon' ? '<canvas id="voice" role="img" aria-label="Battery at ' + c.battery_level + ' percent"></canvas>' : '') + '<div class="floor' + (c.battery_level <= 20 ? ' low' : '') + (c.charging_state === 'Charging' ? ' chg' : '') + '"><i style="width:' + (+c.battery_level || 0) + '%"></i><u style="left:' + (+c.charge_limit_soc || 100) + '%"></u></div>' +
       '<div class="under"><div><b>' + (c.battery_level == null ? '–' : c.battery_level) + '%</b>' + chargeLine() + '</div><div>' + (o && !d ? 'Open: ' + o : 'Updated ' + ago(at)) + '</div></div></div></section>' +
       '<div class="dock">' +
       (v.locked ? tile('unlock','lock','Unlock','Locked',false,d) : tile('lock','unlock','Lock','Unlocked',known && !d,d)) +
@@ -528,7 +569,7 @@ function alertStrip(){
   return '<div class="alert" role="alert">' + ico('alerts') + '<div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span></div>' + (a.act ? '<button data-act="' + a.act[0] + '" class="hot"' + (S.busy[a.act[0]] ? ' disabled' : '') + '>' + a.act[1] + '</button>' : '') + (L.length > 1 ? '<button data-tab="alerts">' + (L.length - 1) + ' more</button>' : '') + '<button data-gone="' + a.id + '">Dismiss</button></div>';
 }
 /* ---- look: colors, daylight, night dimming, clock ---- */
-var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'] };
+var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'], beacon:['Beacon','134,232,244','84,190,208','3,34,42','14,78,92','20,120,140'] };
 var P = { theme:'lavender', clock:true, dim:true, nightSentry:false };
 try { Object.assign(P, JSON.parse(store.get('look')) || {}); } catch(e){}
 if (!THEMES[P.theme]) P.theme = 'lavender'; // a color that has since been removed
@@ -542,7 +583,8 @@ function paint(){
   if (out != null && out <= 0) g[1] = '84,176,236';
   if (P.theme === 'blueprint') g = h >= 20 || h < 5 ? ['20,66,128', '14,50,104'] : ['56,122,200', '72,146,214'];
   if (P.theme === 'aurora') { g = ['40,190,140', '112,78,214']; aurora(); lights(); }
-  ['blueprint','aurora'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
+  if (P.theme === 'beacon') { g = ['0,128,150', '0,84,120']; speak(); }
+  ['blueprint','aurora','beacon'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
   setVars({ '--g1':g[0], '--g2':g[1] });
   $('dim').className = P.dim && (h >= 22 || h < 6.5) && Date.now() - S.touched > 60000 ? 'on' : '';
 }
@@ -557,8 +599,8 @@ function drawClock(){
   store.set('clockAt', String(Date.now()));
   var out = w && w.temperature != null ? w.temperature : part('climate_state').outside_temp, m = d.getMinutes(), stat = [[dist(c.battery_range) + ' ' + du(), 'Range'], [(c.battery_level == null ? '–' : c.battery_level) + '%', 'Battery']];
   if (h.health_percent != null) stat.push([pct(h.health_percent) + '%', 'Battery health']);
-  var say = a ? a.title : c.charging_state === 'Charging' && c.minutes_to_full_charge ? 'Ready at ' + readyAt() : S.error ? 'Not up to date. ' + S.error : '';
-  $('clock').innerHTML = '<div class="glow"></div><div class="in" style="transform:translate(' + ((m % 5) - 2) * 7 + 'px,' + ((m % 7) - 3) * 4 + 'px)"><time>' + t[0] + '</time><div class="day">' + d.toLocaleDateString([], { weekday:'long', month:'long', day:'numeric' }) + (out != null ? ico(w ? weatherIcon() : 'climate') + deg(out) : '') + '</div><div class="stats">' + stat.map(function(x){ return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' + (say ? '<div class="say' + (a ? ' hot' : '') + '">' + esc(say) + '</div>' : '') + '</div>';
+  var say = a ? a.title : P.theme === 'beacon' && !S.error ? brief() : c.charging_state === 'Charging' && c.minutes_to_full_charge ? 'Ready at ' + readyAt() : S.error ? 'Not up to date. ' + S.error : '';
+  $('clock').innerHTML = '<div class="glow"></div><div class="in" style="transform:translate(' + ((m % 5) - 2) * 7 + 'px,' + ((m % 7) - 3) * 4 + 'px)"><time>' + t[0] + '</time><div class="day">' + d.toLocaleDateString([], { weekday:'long', month:'long', day:'numeric' }) + (out != null ? ico(w ? weatherIcon() : 'climate') + deg(out) : '') + '</div><div class="stats">' + stat.map(function(x){ return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' + (P.theme === 'beacon' ? '<canvas id="voice2"></canvas>' : '') + (say ? '<div class="say' + (a ? ' hot' : '') + '">' + esc(say) + '</div>' : '') + '</div>';
 }
 function clockCan(){ return P.clock && S.vin && S.st && !S.setup && !S.connecting && !closeBox; }
 function showClock(on){ if (S.clockOn === on) return; S.clockOn = on; if (!on) store.set('clockAt', null); drawClock(); }
