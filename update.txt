@@ -1,7 +1,7 @@
 dadscar-update
-16
+17
 5
-72402d83821e9818ebbfcd759c8c1405d88cdb790b99b2223e3484c50a991618ff9b0cc746f93fb56e498299f2931bb5f91bdf383b64c946ea0e0828b6c312a878d1af2f6ad341e069f27f2529299d03a4918f5d95005b92d0e077ac6d1d25857439a3f1f56b2b558afb9cc17e000cc74a66124cd4832bdae3d39a094d14e692beb96512ff2f4fd40f8479f87a97368d578b8071fbe5e07e3a5717db88fc6813fba5da2350e401faafa717d71cde3c17aefae40203dc1d9e90b2f88443bbddec3a30aab04b9cc54a5d25653cb89c59d54c950ca59781c28c7533d1d7678f91ccbeca3ee79353385ebd9e3fa0f0889205b1f32be344a53d741f7f94a40232f0585a495371f159ba213fa6c0affbff5db19545e586827dd54a2e5ee75edc78cad18c0273b42fae21b3b90a1b3d78867e2c069ce27d19be9202039ba5ffb8bc742dbd8e9278d8eb8cd58ec8a6de12840b44598e980e4e51576420006826c0c8aaec51b227ebb5f603848bef079663a04ca9ddd2a0b1fa3838ed1af8e0af5418eea7
+630df748ea608d964a8ea7c255dedee87fb3c59ffcc2565a571192ece21ebc4ae926999b777c7da55f51f51ddaa8feaf4933d4cd760ad380a47df0f56309ff1919eb65e5a94f1d10c0bdd3bf9f31ba08f8f621343c5224c422c27910901298eb696bce0235547998ff5c18f1519d3347803f3119b0ee6242bc824f94065b9f0b17f07fe7745742cf1e1d3d735c74cc5d65bf8f98b0b088b03d7595f60d6034371e2b36ccb822c44a7c2aef5ec5dbec955384f97b918c1097cc8f31bb40f9c72800bf55ee753265557dce9f520cad826cb88f957655cccbd0bf3a3560e2fb10f38ea9003e34da3c026265b1d76080b1b9bbe37d7f583c8fd0ad011081e31fba8d543b4ea603b07b36f70d01105741bcc869e5bc8556a9b47ea1bd695fc3d6918ecae3b3284ce0b53ac814c94a7f7c6166b730446b6166a9e723f953dba571e9175e093c29fbf78f8b52e15483702e76b24da21005c05b87fd11def2e37fa31c0590273d88693897c6ebc22eb90b38e1139eb09a31ff2f0df55d3f2ec30c450566
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -208,8 +208,14 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 .cell.chg i:after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent)}
 
 /* Clock */
-#clock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;cursor:pointer;overflow:hidden}
+#clock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 1.4s;cursor:pointer;overflow:hidden}
 #clock.show{opacity:1;visibility:visible}
+/* Waking up: the time lifts and dissolves, then the car screen eases in behind it */
+.waking #clock{transition:opacity 1.15s ease-in-out .4s,visibility 0s linear 1.55s}
+.waking #clock .in{opacity:0;transform:translateY(-26px) scale(.97)!important;transition:opacity .75s ease,transform 1s ease}
+main.wake .split>*,main.wake .home>*,main.wake .mapcard{animation:rise 1s cubic-bezier(.2,.7,.2,1) .6s both}main.wake .split>*+*,main.wake .home>*+*{animation-delay:.8s}
+main.wake .draw{animation-duration:1.3s;animation-delay:.8s}main.wake .floor i,main.wake .cell i,main.wake .bars rect{animation-duration:1.1s;animation-delay:.9s}
+@keyframes soft{from{opacity:0}}
 #clock .glow{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(60% 58% at 50% 40%,rgba(var(--g1),.34),transparent 72%),radial-gradient(50% 50% at 88% 8%,rgba(var(--g2),.24),transparent 70%)}
 #clock .in{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform 3s;width:100%}
 #clock time{font:800 min(31vw,50vh)/.88 RedHat,sans-serif;letter-spacing:-.035em;background:linear-gradient(#fff 30%,var(--acc) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 .08em}
@@ -229,7 +235,10 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 @media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#brief{font-size:17px;margin-top:3px}#voice{height:46px;margin-bottom:4px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
 @media (orientation:portrait){.mapfull{margin:-4px -20px -16px;border-radius:0}#clock time{font-size:32vw}#clock .stats div{padding:0 24px}}
 @media (min-width:1700px){#brief{font-size:30px}#voice{height:110px}.ready{font-size:120px}#clock .stats b{font-size:72px}#clock .stats{font-size:28px}#clock .day{font-size:44px}.mapcard{width:560px;padding:30px}.mapcard h1{font-size:46px}.tires b{font-size:48px}.tires div,.sws button{font-size:21px}.sws button{height:90px}.rules button,.rules b{font-size:23px}.alert b{font-size:28px}.alert span,.alert button{font-size:22px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+ /* A plain fade is gentle enough to keep, and an instant jump from the clock is jarring */
+ #clock{transition:opacity 1.4s ease,visibility 1.4s!important}.waking #clock{transition:opacity 1.15s ease-in-out .4s,visibility 0s linear 1.55s!important}.waking #clock .in{transition:opacity .75s ease!important;transform:none!important}
+ main.wake .split>*,main.wake .home>*,main.wake .mapcard{animation:soft 1s ease .6s both!important}}
 </style>
 </head>
 <body>
@@ -379,9 +388,9 @@ function brief(){
   return 'The car is ' + (v.locked == null ? 'parked' : v.locked ? 'locked' : 'unlocked') + (c.charging_state === 'Charging' ? ' and charging.' + (c.minutes_to_full_charge ? ' It will be ready at ' + readyAt() + '.' : '') : plugged() ? ' and plugged in' + (b ? ', with the battery at ' + b : '') + '.' : b ? '. The battery is at ' + b + ' and not plugged in.' : ' and not plugged in.') + (o ? ' Check ' + o + '.' : '');
 }
 /* Types the sentence out once when the screen opens */
-function typeOut(){
+function typeOut(delay){
   var e = $('brief'); if (!e) return; var full = e.textContent, n = 0; e.setAttribute('aria-label', full); e.innerHTML = '<span></span><span style="opacity:0"></span>';
-  (function next(){ if (!e.isConnected) return; n = Math.min(full.length, n + 2); e.firstChild.textContent = full.slice(0, n); e.lastChild.textContent = full.slice(n); if (n < full.length) setTimeout(next, 32); })();
+  setTimeout(function next(){ if (!e.isConnected) return; n = Math.min(full.length, n + 2); e.firstChild.textContent = full.slice(0, n); e.lastChild.textContent = full.slice(n); if (n < full.length) setTimeout(next, 32); }, delay);
 }
 var speaking = false, lastWave = 0;
 function speak(){ if (!speaking) { speaking = true; requestAnimationFrame(wave); } }
@@ -412,7 +421,7 @@ function draw(){
     if (!S.st && S.tab !== 'settings') html += S.error ? '<div style="max-width:320px">' + key('refresh','Try again','','mid') + '</div>' : '<h1 style="margin:auto">Reaching the car…</h1>';
     else html += alertStrip() + VIEWS[S.tab]();
   }
-  $('main').className = S.enter ? 'enter' : ''; $('main').innerHTML = html; $('main').scrollTop = top; if (S.enter) { countUp(); if (P.theme === 'beacon') typeOut(); } S.enter = false; drawClock();
+  $('main').className = S.enter ? S.wake ? 'enter wake' : 'enter' : ''; $('main').innerHTML = html; $('main').scrollTop = top; if (S.enter) { if (!S.wake) countUp(); if (P.theme === 'beacon') typeOut(S.wake ? 1300 : 0); } S.enter = S.wake = false; drawClock();
   if (keep && $('token')) { $('token').value = keep; $('token').setSelectionRange(caret, caret); $('token').scrollLeft = $('token').scrollWidth; }
   if (f) { var e = document.querySelector('[data-act="' + f + '"]'); if (e && !e.disabled) e.focus(); }
 }
@@ -595,7 +604,7 @@ function weatherIcon(){
 function clockTime(ms){ return new Date(ms).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' }); }
 function drawClock(){
   var on = S.clockOn, d = new Date(), c = part('charge_state'), h = S.health || {}, a = (S.live || [])[0], w = S.weather, t = clockTime(d.getTime()).split(/\s/);
-  $('clock').className = on ? 'show' : ''; document.body.classList.toggle('clocked', !!on); if (!on) return;
+  $('clock').className = on ? 'show' : ''; document.body.classList.toggle('clocked', !!on || Date.now() < lightsUntil); if (!on) return;
   store.set('clockAt', String(Date.now()));
   var out = w && w.temperature != null ? w.temperature : part('climate_state').outside_temp, m = d.getMinutes(), stat = [[dist(c.battery_range) + ' ' + du(), 'Range'], [(c.battery_level == null ? '–' : c.battery_level) + '%', 'Battery']];
   if (h.health_percent != null) stat.push([pct(h.health_percent) + '%', 'Battery health']);
@@ -603,7 +612,13 @@ function drawClock(){
   $('clock').innerHTML = '<div class="glow"></div><div class="in" style="transform:translate(' + ((m % 5) - 2) * 7 + 'px,' + ((m % 7) - 3) * 4 + 'px)"><time>' + t[0] + '</time><div class="day">' + d.toLocaleDateString([], { weekday:'long', month:'long', day:'numeric' }) + (out != null ? ico(w ? weatherIcon() : 'climate') + deg(out) : '') + '</div><div class="stats">' + stat.map(function(x){ return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' + (P.theme === 'beacon' ? '<canvas id="voice2"></canvas>' : '') + (say ? '<div class="say' + (a ? ' hot' : '') + '">' + esc(say) + '</div>' : '') + '</div>';
 }
 function clockCan(){ return P.clock && S.vin && S.st && !S.setup && !S.connecting && !closeBox; }
-function showClock(on){ if (S.clockOn === on) return; S.clockOn = on; if (!on) store.set('clockAt', null); drawClock(); }
+var wakeT = 0, lightsUntil = 0; // Aurora's ribbon stays in front until the clock is nearly gone, then slips behind the main screen
+function showClock(on){
+  if (!!S.clockOn === on) return; S.clockOn = on; clearTimeout(wakeT); document.body.classList.toggle('waking', !on);
+  if (!on) { lightsUntil = Date.now() + 1200; setTimeout(drawClock, 1250); store.set('clockAt', null); wakeT = setTimeout(function(){ document.body.classList.remove('waking'); drawClock(); }, 1700); }
+  drawClock();
+}
+function wakeUp(){ if (!S.clockOn) return; S.enter = S.wake = true; showClock(false); draw(); }
 function touched(){ S.touched = Date.now(); $('dim').className = ''; }
 /* Runs every 5 seconds: keeps the time right, and brings the clock up after 3 quiet minutes */
 function beat(){
@@ -757,7 +772,7 @@ async function start(){
 }
 function go(tab){ S.enter = tab !== S.tab; S.bar = null; S.tab = tab; $('main').scrollTop = 0; draw(); if (tab === 'map') loadMap(); if (tab === 'history') loadHistory(); }
 window.onAppVisible = function(v){ visible = v; if (v) { touched(); showClock(false); paint(); } if (v && !S.setup) { if (S.vin) refresh(); else if (S.info.hasToken || S.demo) start(); } };
-window.onBack = function(){ if (S.clockOn) { showClock(false); return true; } if (closeBox) { closeBox(); return true; } if (S.setup) { S.setup = false; S.setupErr = ''; draw(); return true; } if (S.vin && S.tab !== 'car') { go('car'); return true; } return false; };
+window.onBack = function(){ if (S.clockOn) { wakeUp(); return true; } if (closeBox) { closeBox(); return true; } if (S.setup) { S.setup = false; S.setupErr = ''; draw(); return true; } if (S.vin && S.tab !== 'car') { go('car'); return true; } return false; };
 setInterval(function(){ if (!visible || S.setup || S.connecting || !(S.demo || S.info.hasToken)) return; if (!S.vin) start(); else { refresh(); loadHealth(); loadExtras(); if (S.tab === 'map') loadMap(); } }, 30000);
 
 var ACTS = {
@@ -796,8 +811,8 @@ document.addEventListener('click', function(ev){
 });
 ['pointerdown','pointermove'].forEach(function(n){ document.addEventListener(n, function(e){ if (e.target.closest && e.target.closest('#plot')) crossAt(e.clientX); }); });
 /* The first touch on the clock only opens the car, so it can never press a button hiding underneath */
-$('clock').addEventListener('click', function(e){ e.stopPropagation(); showClock(false); S.enter = true; draw(); });
-['pointerdown','keydown'].forEach(function(n){ document.addEventListener(n, function(){ touched(); if (n === 'keydown') showClock(false); }, true); });
+$('clock').addEventListener('click', function(e){ e.stopPropagation(); wakeUp(); });
+['pointerdown','keydown'].forEach(function(n){ document.addEventListener(n, function(){ touched(); if (n === 'keydown') wakeUp(); }, true); });
 document.addEventListener('click', function(e){ var b = e.target.getAttribute && e.target.getAttribute('data-bar'); if (b != null) { S.bar = S.bar === +b ? null : +b; draw(); } });
 document.addEventListener('touchstart', function(){ document.body.classList.add('touch'); }, { passive:true });
 document.addEventListener('keydown', function(e){ document.body.classList.remove('touch'); if (e.key === 'Enter' && e.target.id === 'token') { e.preventDefault(); ACTS.saveToken(); } if (e.key === 'Escape') onBack(); if (padTap && /^\d$/.test(e.key)) padTap(e.key); });
