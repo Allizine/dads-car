@@ -1,7 +1,7 @@
 dadscar-update
-9
+10
 5
-f2970cca4459c5aaac0f0e26bf157acf1c77578e3c86f6976a9bd946cc9667f9dbdbee80dfeba9b86668d1ea5f09cd3c1ec156e28f93d37feeef1d88e0643f54389ca86d81e2a1e482922ab492d7d86e5146c364256f72c4fb3453e7924ea1ddee2408440fbd8f4f2e5c3c3f97fe10a31e0dd25428fcc834d602e2e3d15622188353789ac68fc6a77bff1aa20664f241b226c26ab0e10d824e5135c0f560c86fc3a1e625e039bb2fb64f459410846d6ba588f96ec3ba9b6df8508afbed4a29ab19ac6fa07d600486ee6d1b254385a780f9884cc9dfb5c93e694ffb1af3f49efbf990f7a396060e6500f1449db7850eeeee0b926ed580598d8233397706ee940aab780ea6f0865ca79ef204403e4ca7aab0a8a5a1b6ccdb66c1bbdef9670ae94ff54c35ac83d55a9818f7859708b606872e2e15fe6a8c066493d335a3a068c36a8881801e2a05ea984596f1c8ab9f10b2e4a1c5d3a7fe83d92b3834a40ab9cb863d2772eb913379f2200be811e5066e77523067bc1f52b5e79b64848bfd71e2a8
+6d00524890f34cd64695f05d8f394ef4c9535c6f5342e9636b3a291e18d42afcf9efd13152f2dba1132381149c2df808343c2a5b33a1bfa43070870dacc2ce1e2ec550cd33d927be3f8dcdeab8d7a512ad0950ca8417d4ecd88114083ec2567dba51af300258bbceed15df76b1e5314d2c86e03739a0dedc3f5163bdd40da507e25d6ff6ebd68c184f9b26c3c8523592ae153207e242dd4043786b77bcc1f6ce9776509b160dda59a0173923fc2820125ab17d46616a42bd99fb030741543282121566d18341305d5c1cb27ecabdb39c18d4332c2edcecde0d3ef7f248811f25ea624e925c6f1421a8c5c49f4b159cf91d452ea1c283134d71c5c800d577bcb090640ccb0859f6acbb30ad92d7103beb0cd76214a72aa8255ecebaf76f0a78fc0971954aae25804f3c8e4cfe3e669d260a1868c4b79f8643cc3f491b5d24a38fa62c1bb3ea8803ce7145d8a1817e1b043ddd2857ed0df67f1718387b4e98462bb6027588cd622ad7b3053de90484ad41de1cec4296e98653e9e39705ce54991a
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,6 +42,7 @@ nav button.on{background:var(--acc);color:var(--ink)}
 .range small{font-size:.2em;letter-spacing:-.01em;font-weight:700;margin-left:.12em}
 .tl,.tr{position:absolute;top:8px;z-index:2}.tl{left:4px}.tr{right:0;text-align:right}
 .badge{display:inline-block;font-size:17px;font-weight:700;background:var(--s2);color:var(--tx);border-radius:9px;padding:6px 14px;margin-top:10px}
+.badge svg.i{display:inline-block;width:1.25em;height:1.25em;stroke-width:2.2;vertical-align:-.24em;margin-right:.4em}
 .badge.on{background:rgba(var(--rgb),.15);color:var(--acc)}.badge.hot{background:var(--acc);color:var(--ink)}
 .temps{display:grid;grid-template-columns:auto auto;grid-column-gap:14px;align-items:baseline;justify-content:end;color:var(--mut)}
 .temps b{font:700 34px/1.2 RedHat,sans-serif;color:var(--tx);letter-spacing:-.02em}
@@ -303,7 +304,7 @@ var VIEWS = {
   car:function(){
     var c = part('charge_state'), v = part('vehicle_state'), k = part('climate_state'), d = driving(), o = openThings(), known = v.locked != null;
     var at = c.timestamp || part('drive_state').timestamp || S.fetched, w = windowsOpen();
-    return '<div class="home"><section class="stage"><div class="tl"><h1>' + esc(carName()) + '</h1><div class="badge ' + (d ? 'on' : known && !v.locked ? 'hot' : 'on') + '">' + (d ? 'Driving' : !known ? 'Lock unknown' : v.locked ? 'Locked' : 'Unlocked') + '</div>' + (S.demo ? ' <div class="badge">Demo</div>' : '') + (isEvening() && !d ? '<button class="badge act" data-act="goodnight">Goodnight</button>' : '') + '</div>' +
+    return '<div class="home"><section class="stage"><div class="tl"><h1>' + esc(carName()) + '</h1><div class="badge ' + (d ? 'on' : known && !v.locked ? 'hot' : 'on') + '">' + (d ? ico('car') + 'Driving' : !known ? 'Lock unknown' : v.locked ? ico('lock') + 'Locked' : ico('unlock') + 'Unlocked') + '</div>' + (S.demo ? ' <div class="badge">Demo</div>' : '') + '</div>' +
       '<div class="tr temps"><span>Inside</span><b>' + deg(k.inside_temp) + '</b><span>Outside</span><b>' + deg(k.outside_temp) + '</b></div>' +
       '<div class="heroes"><div class="range">' + num(dist(c.battery_range)) + '<small>' + du() + '</small></div>' + healthRing() + '</div>' +
       '<div><div class="floor' + (c.battery_level <= 20 ? ' low' : '') + (c.charging_state === 'Charging' ? ' chg' : '') + '"><i style="width:' + (+c.battery_level || 0) + '%"></i><u style="left:' + (+c.charge_limit_soc || 100) + '%"></u></div>' +
@@ -372,7 +373,7 @@ var VIEWS = {
     var a = S.al, L = S.live || [];
     return '<div class="split"><div class="panel stack"><h1>' + (L.length ? L.length + (L.length === 1 ? ' alert' : ' alerts') : 'All good') + '</h1>' + (L.length ? '' : '<p class="note">Nothing needs attention.</p>') +
       L.map(function(x){ return '<div class="now"><b>' + esc(x.title) + '</b><p class="note">' + esc(x.text) + '</p><div class="two">' + (x.act ? key(x.act[0], x.act[1], '', 'go') : '') + '<button class="key mid" data-gone="' + x.id + '">Dismiss</button></div></div>'; }).join('') +
-      tireBox() + '<h2>Recent</h2><ul class="log">' + (a.log.slice(0, 5).map(function(x){ return '<li><b>' + esc(x.title) + '</b><span>' + when(x.t / 1000) + '</span></li>'; }).join('') || '<li><span>Past alerts will show here.</span></li>') + '</ul></div>' +
+      key('goodnight','Goodnight','Locks up and checks that it is plugged in','',driving()) + tireBox() + '<h2>Recent</h2><ul class="log">' + (a.log.slice(0, 5).map(function(x){ return '<li><b>' + esc(x.title) + '</b><span>' + when(x.t / 1000) + '</span></li>'; }).join('') || '<li><span>Past alerts will show here.</span></li>') + '</ul></div>' +
       '<div class="panel"><h2>Tell me about</h2><div class="rules">' + RULES.map(function(r){ return '<button role="switch" aria-checked="' + !a.off[r.id] + '" data-rule="' + r.id + '"><span><b>' + r.name + '</b>' + r.about + '</span><i class="sw"></i></button>'; }).join('') +
       '<button role="switch" aria-checked="' + !a.mute + '" data-rule="sound"><span><b>Chime</b>Always silent from 9 PM to 8 AM</span><i class="sw"></i></button></div></div></div>';
   },
@@ -522,7 +523,6 @@ function dayBars(D){
       (on || (sel < 0 && i === best && x.v) ? '<text x="' + tx + '" y="14" text-anchor="middle" style="fill:var(--tx)">' + (on ? x.d.toLocaleDateString([], { month:'short', day:'numeric' }) + ', ' : '') + x.v.toFixed(1) + ' ' + du() + '</text>' : '') + '<rect class="hit" x="' + i * step + '" y="0" width="' + step + '" height="' + h + '" fill="transparent" data-bar="' + i + '"/>'; }).join('') + '</svg>';
 }
 /* Locks up for the night, then says what still needs a person */
-function isEvening(){ var h = new Date().getHours(); return h >= 19 || h < 3; }
 async function goodnight(){
   var v = part('vehicle_state'), todo = []; if (driving()) return;
   if (!(await ask('Lock up for the night?', 'Locks the car' + (windowsOpen() ? ', closes the windows' : '') + (P.nightSentry && !v.sentry_mode ? ', turns Sentry on' : '') + ' and checks that it is plugged in.', 'Goodnight'))) return;
