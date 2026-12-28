@@ -1,7 +1,7 @@
 dadscar-update
-13
+14
 5
-7a855cc741e192eda85cd8dfbb329cdcf01cb0be3523248673d407cb52e9f7cbed07e6ce8c886d03f428b3bc47b2c018a5d33a4b1dfefdb75990be8242ffb4847070c8670cd089fb01b76489dda230f20fef845f7cdbf230d97d507bcb1c1db9981c38974b48f22b3f69f7643496f98961cf6211ed1439a549a8521de972a9c62bc2f09411b140ce899bafbc1887611e64e87e42cebd2790373a7e9fca2a7076f50a209c7a5de5d626b7498253eed60bcbe70794c86ca167379ef633210fc9e77f42d931950cb976055cdedd8fbd39ae9e2236aa474c02c46a10bba87a8839a781d212afe8d523da9338dd3f8783e0cf960ed874b91682defb53ada50380793a654a0ff3736880c15bf4be6ed80f6fd8baa12371572186deaea358d938b756c526e22d70f18b207f78643c462e8ab168d82781c93510903938736ff965534114d496b267c64613c82ab2b58d3ff9772f34cb3b5f4b65c14e7ac926f398e1e97e6dae282d61fa534412429007a413a1fee1844d85a1d53b3984b868ba87edfb76
+cf51205f75e618d71a82df2704d8bddaca6790e242a3fbd212447aa5cdf76239e3e738db748f1ad46cef8488c63c47a289290b581151473d6dbae133d7adf375efe8d9690bcf5682b1ff29042c34c6ad1818ce0f51567a5d83d24c3a128e9cf2126f78f7bdf653d294c586d3406c6d7e1fcd2d383a74cf449e991b2c4b8484905c01b2e09d877efa3882d36db3988ebe7129beef7c77f96e468c8bf4bae3d663007ab2070dc19af13596f9ace71b7fc8f065438c2f0e86711fa55c1b9f0e71a3348fd5af88bcf9e1f7825952dddaabaa08a2ae39ae94217b6b47f5445802780ccb644f319b40d4128bd181a14eccb33ef13cd09f16647d906a782ebad3911ea6acaa68755a39a03a20729e13fe0bf54678a7916d933596997ecfa823c4611b41271c33cedd318f6fd5aa8f5500629634016d81bc7238a47743b3196722e3c47db868d7e6ec19851396cdb9cf9aef8f281bf1f98f4e7062676b4a9f77592d48abda610d4d57f1487a3f8c2c2bf931bf0a01c89f123b203bb432078f26ef09cf20
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,11 +181,7 @@ body.blueprint{--bg:#0b2d5e;--s1:#103768;--s2:rgba(218,236,255,.08);--s3:rgba(21
 body.aurora{--bg:#050b14;--s1:#0c1822;--s2:rgba(150,225,215,.1);--s3:#174138;--line:rgba(150,225,215,.2);--mut:#a9c3c6;--tx:#f2fbf8}
 .aurora:before{display:none}
 .aurora #sky,.aurora #clock .glow{background:var(--ridge) 50% 100%/100% 25% no-repeat,var(--stars) 50% 0/cover,linear-gradient(#050a16,#08202a 78%,#0b2a30)}
-.aurora #sky:before,.aurora #sky:after,.aurora #clock .glow:before,.aurora #clock .glow:after{content:'';position:absolute;top:0;left:-14%;width:128%;height:37%;background:var(--rib1) 0 0/100% 100%;transform-origin:50% 0;will-change:transform,opacity;animation:drift 70s ease-in-out var(--d,0s) infinite alternate}
-.aurora #sky:after,.aurora #clock .glow:after{background-image:var(--rib2);animation:drift 70s ease-in-out var(--d,0s) infinite alternate,shimmer 21s ease-in-out var(--d,0s) infinite alternate}
-@keyframes drift{from{transform:translateX(-8%) scaleY(.9)}to{transform:translateX(8%) scaleY(1)}}
-@keyframes shimmer{from{opacity:.25}to{opacity:1}}
-.aurora.clocked #sky:before,.aurora.clocked #sky:after{animation-play-state:paused}
+#lights{display:none}.aurora #lights{display:block;position:fixed;top:0;left:0;width:100%;height:37%;z-index:-1;pointer-events:none}.aurora.clocked #lights{z-index:5}
 .aurora .panel,.aurora .t{background:rgba(7,18,28,.8);border-color:rgba(150,225,215,.22)}.aurora .mapcard{background:rgba(7,18,28,.95)}
 .aurora .t.on{background:var(--acc)}.aurora .t.busy{background:var(--s3)}
 .aurora nav button:not(.on){color:#e0f1ee;text-shadow:0 0 8px #050b14,0 0 3px #050b14}.aurora .temps,.aurora .ring{color:#d3e6e4;text-shadow:0 0 8px #050b14}
@@ -233,6 +229,7 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 </head>
 <body>
 <div id="sky"></div>
+<canvas id="lights" width="220" height="80"></canvas>
 <main id="main"></main>
 <nav id="nav"></nav>
 <div id="veil" role="dialog" aria-modal="true"></div>
@@ -340,22 +337,36 @@ function drafting(){
   var o = ''; for (var i = 0; i <= 54; i++) o += '<path d="M' + (i % 9 ? 197 : 194.5) + ' 100H200" transform="rotate(' + (135 + i * 5) + ' 100 100)" stroke-width="' + (i % 9 ? .7 : 1.4) + '"/>';
   return '<g fill="none" stroke="#dcecff">' + o + '<g stroke-width=".6" opacity=".42"><circle cx="100" cy="100" r="79"/><path d="M4 100H196M100 2V182" stroke-dasharray="16 3 3 3"/><path d="M37.800 162.200 28 172M162.200 162.200 172 172"/></g></g>';
 }
-/* Aurora only: paints the stars, ridge and one light curtain (plus its shimmer) once, small, then CSS drifts them slowly */
+/* Aurora only: paints the stars and ridge once, then keeps the light curtain moving */
 var painted = false;
 function aurora(){
   if (painted) return; painted = true;
   var seed = 7, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   var make = function(w, h, f){ var c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return 'url(' + c.toDataURL() + ')'; };
-  /* Both layers follow the same curve, so they read as one band. Its lower edge stays above the big numbers. */
-  var edge = function(u){ return .67 + .115 * Math.sin(u * 5.4 + .5) + .05 * Math.sin(u * 11.3 + 2.2); };
-  var mix = function(a, b, t){ return a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(','); };
-  var curtain = function(shimmer){ return function(x, w, h){
-    for (var i = 0; i < w; i++) { var u = i / w, y = h * edge(u), t = .5 + .5 * Math.sin(u * 7 + 1), low = mix([58,232,146], [70,214,196], t), high = mix([124,84,236], [186,92,226], t), fine = .5 + .3 * Math.sin(u * 96) + .2 * Math.sin(u * 211 + 1), k = shimmer ? fine * fine * .55 : .86 + .09 * Math.sin(u * 23) + .05 * Math.sin(u * 57), g = x.createLinearGradient(0, y + h * .1, 0, y - h * .8);
-      [[0, low, 0], [.07, low, .3], [.14, low, .8], [.3, low, .52], [.52, high, .4], [.78, high, .2], [1, high, .04]].forEach(function(c){ g.addColorStop(c[0], 'rgba(' + c[1] + ',' + (c[2] * k).toFixed(3) + ')'); });
-      x.fillStyle = g; x.fillRect(i, 0, 1, h); } }; };
-  setVars({ '--rib1':make(640, 220, curtain(false)), '--rib2':make(640, 220, curtain(true)),
+  setVars({
     '--stars':make(1280, 800, function(x, w, h){ for (var i = 0; i < 170; i++) { var d = Math.pow(rnd(), 1.7); x.fillStyle = 'rgba(226,240,255,' + ((.2 + rnd() * .5) * (1 - d * .75)).toFixed(2) + ')'; x.beginPath(); x.arc(rnd() * w, d * h * .7, .4 + rnd() * .75, 0, 7); x.fill(); } }),
     '--ridge':make(1280, 200, function(x, w, h){ [['#0a1a26', 70, 34, 2.1], ['#050d15', 118, 26, 5.4]].forEach(function(m){ x.fillStyle = m[0]; x.beginPath(); x.moveTo(0, h); for (var i = 0; i <= w; i += 4) x.lineTo(i, m[1] + m[2] * Math.sin(i / 210 + m[3]) + m[2] * .5 * Math.sin(i / 83 + m[3] * 2) + m[2] * .16 * Math.sin(i / 21)); x.lineTo(w, h); x.fill(); }); }) });
+}
+/* The curtain is one ribbon, redrawn about 20 times a second on a tiny canvas that the browser stretches.
+   Each column is a slice of a ready-made color strip, so it costs very little. The lower edge never reaches the big numbers. */
+var strip = null, lastFrame = 0, running = false;
+function lights(){
+  if (!strip) {
+    strip = document.createElement('canvas'); strip.width = 24; strip.height = 160; var q = strip.getContext('2d');
+    var mix = function(a, b, t){ return a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(','); };
+    for (var i = 0; i < 24; i++) { var t = i / 23, low = mix([58,232,146], [70,214,200], t), high = mix([124,84,236], [196,92,220], t), g = q.createLinearGradient(0, 160, 0, 0);
+      [[0, low, 0], [.05, low, .22], [.13, low, .92], [.28, low, .6], [.5, high, .46], [.76, high, .22], [1, high, 0]].forEach(function(c){ g.addColorStop(c[0], 'rgba(' + c[1] + ',' + c[2] + ')'); }); q.fillStyle = g; q.fillRect(i, 0, 1, 160); }
+  }
+  if (!running) { running = true; requestAnimationFrame(flow); }
+}
+function edgeAt(u, t){ return .63 + .1 * Math.sin(u * 4.6 + t * .42) + .045 * Math.sin(u * 9.7 - t * .63 + 2) + .018 * Math.sin(u * 21 + t * 1.1); }
+function flow(now){
+  if (P.theme !== 'aurora') { running = false; return; }
+  requestAnimationFrame(flow); if (!visible || now - lastFrame < 48) return; lastFrame = now;
+  var c = $('lights'), x = c.getContext('2d'), w = c.width, h = c.height, t = Date.now() / 1000 % 86400; x.clearRect(0, 0, w, h);
+  for (var i = 0; i < w; i++) { var u = i / w, y = edgeAt(u, t) * h;
+    x.globalAlpha = Math.max(.3, Math.min(1, .76 + .15 * Math.sin(u * 3.4 - t * .7) + .1 * Math.sin(u * 27 + t * 1.1) + .07 * Math.sin(u * 63 - t * 1.7)));
+    x.drawImage(strip, Math.round(11.5 + 11.5 * Math.sin(u * 6 + t * .23)), 0, 1, 160, i, y - h * .74, 1, h * .84); }
 }
 function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'redline' ? ticks() : P.theme === 'blueprint' ? drafting() : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
 function chargeLine(){ var c = part('charge_state'); return c.charging_state === 'Charging' ? 'Charging to ' + (c.charge_limit_soc || 100) + '%, ' + (c.minutes_to_full_charge ? 'ready at ' + readyAt() : 'almost done') : c.charging_state === 'Complete' ? 'Finished charging' : plugged() ? 'Plugged in, not charging' : 'Not plugged in'; }
@@ -542,7 +553,7 @@ function paint(){
   if (out != null && out <= 0) g[1] = '84,176,236';
   if (P.theme === 'redline') g = h >= 20 || h < 5 ? ['150,10,26', '120,50,10'] : ['214,20,36', '236,132,30'];
   if (P.theme === 'blueprint') g = h >= 20 || h < 5 ? ['20,66,128', '14,50,104'] : ['56,122,200', '72,146,214'];
-  if (P.theme === 'aurora') { g = ['40,190,140', '112,78,214']; aurora(); }
+  if (P.theme === 'aurora') { g = ['40,190,140', '112,78,214']; aurora(); lights(); }
   ['redline','blueprint','aurora'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
   setVars({ '--g1':g[0], '--g2':g[1] });
   $('dim').className = P.dim && (h >= 22 || h < 6.5) && Date.now() - S.touched > 60000 ? 'on' : '';
@@ -559,7 +570,7 @@ function drawClock(){
   var out = w && w.temperature != null ? w.temperature : part('climate_state').outside_temp, m = d.getMinutes(), stat = [[dist(c.battery_range) + ' ' + du(), 'Range'], [(c.battery_level == null ? '–' : c.battery_level) + '%', 'Battery']];
   if (h.health_percent != null) stat.push([pct(h.health_percent) + '%', 'Battery health']);
   var say = a ? a.title : c.charging_state === 'Charging' && c.minutes_to_full_charge ? 'Ready at ' + readyAt() : S.error ? 'Not up to date. ' + S.error : '';
-  $('clock').innerHTML = '<div class="glow" style="--d:-' + Math.round(Date.now() / 1000 % 1260) + 's"></div><div class="in" style="transform:translate(' + ((m % 5) - 2) * 7 + 'px,' + ((m % 7) - 3) * 4 + 'px)"><time>' + t[0] + '</time><div class="day">' + d.toLocaleDateString([], { weekday:'long', month:'long', day:'numeric' }) + (out != null ? ico(w ? weatherIcon() : 'climate') + deg(out) : '') + '</div><div class="stats">' + stat.map(function(x){ return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' + (say ? '<div class="say' + (a ? ' hot' : '') + '">' + esc(say) + '</div>' : '') + '</div>';
+  $('clock').innerHTML = '<div class="glow"></div><div class="in" style="transform:translate(' + ((m % 5) - 2) * 7 + 'px,' + ((m % 7) - 3) * 4 + 'px)"><time>' + t[0] + '</time><div class="day">' + d.toLocaleDateString([], { weekday:'long', month:'long', day:'numeric' }) + (out != null ? ico(w ? weatherIcon() : 'climate') + deg(out) : '') + '</div><div class="stats">' + stat.map(function(x){ return '<div><b>' + x[0] + '</b>' + x[1] + '</div>'; }).join('') + '</div>' + (say ? '<div class="say' + (a ? ' hot' : '') + '">' + esc(say) + '</div>' : '') + '</div>';
 }
 function clockCan(){ return P.clock && S.vin && S.st && !S.setup && !S.connecting && !closeBox; }
 function showClock(on){ if (S.clockOn === on) return; S.clockOn = on; if (!on) store.set('clockAt', null); drawClock(); }
