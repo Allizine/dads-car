@@ -1,7 +1,7 @@
 dadscar-update
-7
+8
 5
-72177cbb56e38a6e8187134453c0abbe0bf651f7e02770e28a257c35b397a91e8f8c2e0c8eab8498310d6d16839323cdd5606a8808103ed1e9ada43186b0962c48ebb9420742ee69f29b08e794d62670786503f13dfc60cca376d2d60097ac0ea81c16d9cc21f5771d7ec4c62c668a867a5993f46d8e46c0e67de6788f6cc3fdba43c563a24d7c4f17f15fb7f0615416db018c43b75dbbd9de246bfb831e9efa7478c1344fd7a669bdcf22ff254145de69c055b3cd31c62a2dfcbdd3b163d0cfdf78bb3bcf5d595f54784aa488e9dbb8dd294903882b45aca0dbf4ed490619518a1fb3688c2996ab33e1fb4967a8351380e95aa6e7e4495a07422e4704924fc498bb4957dc0a081792f1d55d92c29ea62a62f6de8e5085c2491657b43927f6d357aa73d2430aa085bdbd10d42b23026a8adf9883c9ecde29e7c419c24ccc724b9e9a3cf2281ec4baaafcf57567ee8fb5b4f26bbb9bbab46e9df919344b80cbf0f6aefe6c8af5b4d5e77bd47cefb5832bd6bba6a30db375e6eeb5560ce26d7403
+db1208a5cd4eb428b6780ba279e8a63cf7ad5dba56b9fbdb81cc6e74ef9c916451a1b9fcc81a93306a613f2bbfc5fdc443a41f004217665a213c477c5dd58833ec05e7aef802c976b170ae18319023a1989ed73f4d8c4a1e8c8cf300126ae67bc55f9e1e9aeffcf52f8845ee9a84145106a4015f8b0cbebb9df6b45c9bb46e8be72ba7a69ecf67d6dc8288bb6e1a8e1933ac452fde85a9d76d0e2cb9b24bc97bcb4e15b9d94e0b992e18c6d49fd155fcaf4ceee4f146341f9aa8d520a8fad7d3b9cf3208db96a32d17b5c71269fbd1a8be740f16ce2794441e8dcda4ae8eaf16fd67d8577146569996e3b442686eefc5b9f6210929aad7b8cec14460cca80947bacdef12b4e32a5e5ac3910abb4e4ce9860b693e72a54733ffca1173eebd6583654b0f77703734ef5c79769ae022367bf6994fc38e7b067414f69852a256e84bef9492fbc9abdc20c4f75fe4b7092ed9e2eadcf75bec405717d2527701b2a749ca8994529b7d179890e594a48a167f9a62adc2805541fd21d5d834b8db8f7022
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,6 +62,15 @@ nav button.on{background:var(--acc);color:var(--ink)}
 .busy,.t.busy,.key.busy{opacity:1!important;background:var(--s3);color:var(--tx);border-color:var(--acc2)}
 .t.busy svg{color:var(--acc)}.busy span,.t.busy span{color:var(--acc)}
 
+/* Alerts */
+.alert{flex:none;display:flex;align-items:center;background:var(--acc);color:var(--ink);border-radius:18px;padding:10px 12px 10px 18px;margin-bottom:10px}
+.alert .txt{flex:1;min-width:0;margin:0 14px}.alert b{display:block;font-size:20px;line-height:1.2}.alert span{font-size:16px;color:#4a3d70}
+.alert button{background:#1b14301f;border-radius:12px;font-weight:700;padding:0 18px;min-height:52px;margin-left:8px;white-space:nowrap}.alert button.hot{background:var(--ink);color:#fff}
+nav button{position:relative}.dot{position:absolute;top:8px;right:22%;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--ink);font:800 14px/22px Manrope,sans-serif;text-align:center;padding:0 6px}nav button.on .dot{background:var(--ink);color:#fff}
+.now{background:var(--bg);border-radius:16px;padding:16px}.now .two{margin-top:12px}.now b{font-size:20px}
+.rules{margin-top:6px}.rules button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 0;border-top:1px solid var(--line);color:var(--mut);font-size:16px}.rules button:first-child{border:0}.rules b{display:block;color:var(--tx);font-size:18px}
+.sw{flex:none;width:56px;height:32px;border-radius:16px;background:#3a3a3e;position:relative;margin-left:16px}.sw:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}[aria-checked=true] .sw{background:var(--acc2)}[aria-checked=true] .sw:after{left:28px}
+
 /* Shared parts */
 .split{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:16px}
 .panel{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:26px;min-width:0;box-shadow:0 24px 60px #000a}
@@ -113,7 +122,7 @@ input{-webkit-user-select:text;user-select:text}
 #toast{position:fixed;left:50%;top:8px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:700;padding:14px 26px;border-radius:14px;max-width:86vw;opacity:0;pointer-events:none;transition:opacity .15s;z-index:6;box-shadow:0 12px 40px #000c}
 #toast.show{opacity:1}#toast.bad{background:var(--bad);color:#2b100c}
 @media (max-height:680px) and (orientation:landscape){
- :root{--rail:92px}body{font-size:17px}nav{padding:0 8px 12px}nav button{height:68px;font-size:14px;margin:2px 0}svg.i{width:26px;height:26px}main{padding-bottom:14px}
+ :root{--rail:92px}body{font-size:17px}nav{padding:0 8px 12px}nav button{height:66px;font-size:14px;margin:1px 0}nav button svg{margin-bottom:2px}.alert{padding:6px 8px 6px 14px;margin-bottom:6px}.alert + .home .range{font-size:168px}.alert + .home .ring{width:184px}.alert + .home .heroes{padding-top:40px}.alert b{font-size:17px}.alert span{font-size:14px}.alert button{min-height:46px;font-size:15px;padding:0 14px}.rules button{padding:6px 0;font-size:14px}.rules b{font-size:16px}svg.i{width:26px;height:26px}main{padding-bottom:14px}
  .range{font-size:200px}.ring{width:208px;font-size:14px}.ring b{font-size:46px}.heroes{padding-top:22px}#plot{max-height:250px}.stage{min-height:270px}h1{font-size:30px}h2{font-size:20px}.temps b,.under b{font-size:27px}.badge{font-size:15px;padding:4px 11px;margin-top:7px}
  .home{grid-gap:12px}.dock{grid-gap:8px}.t{height:98px;padding:11px 9px 9px;font-size:15px;border-radius:15px}.t span{font-size:14px}
  .panel{padding:18px}.stack>*+*{margin-top:12px}.key{min-height:54px;padding:8px 14px;font-size:17px}.key span{font-size:15px}.seg .key{min-height:46px;font-size:16px}.huge{font-size:76px}.arc svg{max-width:240px;max-height:210px}
@@ -141,7 +150,7 @@ input{-webkit-user-select:text;user-select:text}
 var $ = function(id){ return document.getElementById(id); };
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
 var store = { get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v); }catch(e){} } };
-var TABS = [['car','Car'],['climate','Climate'],['charge','Charging'],['map','Map'],['history','History'],['settings','Settings']];
+var TABS = [['car','Car'],['climate','Climate'],['charge','Charging'],['map','Map'],['history','History'],['alerts','Alerts'],['settings','Settings']];
 var S = { tab:'car', demo:false, info:{}, cars:[], vin:null, st:null, fetched:0, error:'', place:null, map:null, mapAt:0, drives:null, charges:null, histAt:0, histErr:'', busy:{}, temp:null, limit:null, setup:false, setupErr:'', connecting:false };
 
 /* ---- talking to the app shell ---- */
@@ -187,6 +196,7 @@ var ICON = {
   climate:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8"/>', charge:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
   map:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>', history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
   settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  alerts:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>',
   lock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', unlock:'<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V7a4 4 0 0 1 7.700-1.500"/>',
   trunk:'<path d="M3 17h18v-4l-7-2-6-5M14 11l5-7"/>', frunk:'<path d="M21 17H3v-4l7-2 6-5M10 11 5 4"/>',
   window:'<path d="M5 20V11l6-7h8v16zM5 12h14M12 16h4"/>', eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
@@ -234,14 +244,14 @@ function draw(){
   var f = document.activeElement && document.activeElement.getAttribute('data-act'), top = $('main').scrollTop, keep = $('token') && $('token').value, caret = $('token') ? $('token').selectionStart : 0;
   var signedIn = S.demo || S.info.hasToken, bare = !signedIn || S.setup;
   document.body.classList.toggle('bare', bare); $('nav').style.display = bare ? 'none' : '';
-  $('nav').innerHTML = TABS.map(function(t){ return '<button data-tab="' + t[0] + '"' + (S.tab === t[0] || (t[0] === 'car' && S.tab === 'health') ? ' class="on" aria-current="page"' : '') + '>' + ico(t[0]) + t[1] + '</button>'; }).join('');
+  $('nav').innerHTML = TABS.map(function(t){ return '<button data-tab="' + t[0] + '"' + (S.tab === t[0] || (t[0] === 'car' && S.tab === 'health') ? ' class="on" aria-current="page"' : '') + '>' + ico(t[0]) + t[1] + (t[0] === 'alerts' && S.live && S.live.length ? '<i class="dot">' + S.live.length + '</i>' : '') + '</button>'; }).join('');
   var html = '';
   if (bare) html = setupView();
   else {
     if (S.demo && (S.tab === 'settings' || S.tab === 'health')) html += '<div class="banner">You are in the demo. The numbers are made up.</div>';
     else if (!S.demo && S.error) html += '<div class="banner err">' + esc(S.error) + (S.st ? ' Showing the last reading.' : '') + '</div>';
     if (!S.st && S.tab !== 'settings') html += S.error ? '<div style="max-width:320px">' + key('refresh','Try again','','mid') + '</div>' : '<h1 style="margin:auto">Reaching the car…</h1>';
-    else html += VIEWS[S.tab]();
+    else html += alertStrip() + VIEWS[S.tab]();
   }
   $('main').innerHTML = html; $('main').scrollTop = top;
   if (keep && $('token')) { $('token').value = keep; $('token').setSelectionRange(caret, caret); $('token').scrollLeft = $('token').scrollWidth; }
@@ -312,6 +322,14 @@ var VIEWS = {
       '<div class="panel stack"><div><div class="big">' + Math.round(sum(C,'energy_added')).toLocaleString() + '<small>kWh charged</small></div><p class="note">' + C.length + (C.length === 1 ? ' charge' : ' charges') + (cost > 0 ? ', cost ' + cost.toFixed(2) + ' in total' : '') + '</p></div><ul class="log">' +
       (C.map(function(x){ return '<li><b>' + esc(x.saved_location || street(x.location)) + '</b><em>' + x.starting_battery + '% to ' + x.ending_battery + '%</em><span>' + when(x.started_at) + (x.is_supercharger ? ', Supercharger' : '') + '</span><span>' + (+x.energy_added || 0).toFixed(1) + ' kWh</span></li>'; }).join('') || '<li>No charges in the last 30 days.</li>') + '</ul></div></div>';
   },
+  alerts:function(){
+    var a = S.al, L = S.live || [];
+    return '<div class="split"><div class="panel stack"><h1>' + (L.length ? L.length + (L.length === 1 ? ' alert' : ' alerts') : 'All good') + '</h1>' + (L.length ? '' : '<p class="note">Nothing needs attention.</p>') +
+      L.map(function(x){ return '<div class="now"><b>' + esc(x.title) + '</b><p class="note">' + esc(x.text) + '</p><div class="two">' + (x.act ? key(x.act[0], x.act[1], '', 'go') : '') + '<button class="key mid" data-gone="' + x.id + '">Dismiss</button></div></div>'; }).join('') +
+      '<h2>Recent</h2><ul class="log">' + (a.log.slice(0, 12).map(function(x){ return '<li><b>' + esc(x.title) + '</b><span>' + when(x.t / 1000) + '</span></li>'; }).join('') || '<li><span>Past alerts will show here.</span></li>') + '</ul></div>' +
+      '<div class="panel"><h2>Tell me about</h2><div class="rules">' + RULES.map(function(r){ return '<button role="switch" aria-checked="' + !a.off[r.id] + '" data-rule="' + r.id + '"><span><b>' + r.name + '</b>' + r.about + '</span><i class="sw"></i></button>'; }).join('') +
+      '<button role="switch" aria-checked="' + !a.mute + '" data-rule="sound"><span><b>Chime</b>Always silent from 9 PM to 8 AM</span><i class="sw"></i></button></div></div></div>';
+  },
   settings:function(){
     var i = S.info, v = part('vehicle_state');
     if (S.demo) return '<div class="panel stack" style="max-width:640px"><h1>Connect the real car</h1><p class="note">You need an access token from Tessie.</p>' + key('connect','Connect the car','','go') + updateKey() + '</div>';
@@ -333,6 +351,58 @@ function typeKey(k){
   var v = t.value, a = t.selectionStart == null ? v.length : t.selectionStart, b = t.selectionEnd == null ? a : t.selectionEnd;
   if (k === 'erase') { if (a === b) a = Math.max(0, a - 1); k = ''; }
   t.value = v.slice(0, a) + k + v.slice(b); t.setSelectionRange(a + k.length, a + k.length); t.scrollLeft = t.scrollWidth;
+}
+/* ---- alerts ----
+   Each rule returns text while its problem is true. "wait" is how many minutes it must stay true first. */
+var RULES = [
+  { id:'unlocked', name:'Left unlocked', about:'Parked and unlocked for 10 minutes', wait:10, act:['lock','Lock'], test:function(){ var v = part('vehicle_state'); return parkedEmpty() && v.locked === false && ['The car is unlocked', 'It has been parked and unlocked for a while.']; } },
+  { id:'open', name:'Something left open', about:'A door, trunk or window open for 5 minutes', wait:5, test:function(){ var o = parkedEmpty() && openThings(); return o && ['Something is open', 'Check ' + o + '.']; }, fix:function(){ return windowsOpen() ? ['close_windows','Close windows'] : null; } },
+  { id:'low', name:'Low battery', about:'20% or less and not plugged in', wait:0, test:function(){ var c = part('charge_state'); return c.battery_level != null && c.battery_level <= 20 && !plugged() && ['Battery is at ' + c.battery_level + '%', 'Plug in soon. About ' + dist(c.battery_range) + ' ' + du() + ' left.']; } },
+  { id:'plug', name:'Plug in tonight', about:'After 8 PM at home, under 50% and not plugged in', wait:0, test:function(){ var c = part('charge_state'), h = new Date().getHours(); return (h >= 20 || h < 1) && c.battery_level > 20 && c.battery_level < 50 && !plugged() && !driving() && atHome() && ['Plug in tonight', 'The battery is at ' + c.battery_level + '%.']; } },
+  { id:'nopower', name:'Charger has no power', about:'Plugged in but getting no electricity', wait:2, test:function(){ return part('charge_state').charging_state === 'NoPower' && ['The charger has no power', 'The car is plugged in but not charging. Check the charger or breaker.']; } },
+  { id:'done', name:'Finished charging', about:'When the car reaches its limit', wait:0, quiet:true, test:function(){ return S.al.sawCharging && part('charge_state').charging_state === 'Complete' && ['Finished charging', 'The battery is at ' + part('charge_state').battery_level + '%.']; } },
+  { id:'tire', name:'Low tire', about:'When the car reports a low tire', wait:0, test:function(){ var t = S.tires || {}, L = [['front_left','front left'],['front_right','front right'],['rear_left','rear left'],['rear_right','rear right']].filter(function(x){ return t[x[0] + '_status'] === 'low'; }).map(function(x){ return x[1]; }); return L.length > 0 && [L.length > 1 ? 'Tires are low' : 'A tire is low', 'Add air to the ' + L.join(' and ') + '.']; } },
+  { id:'update', name:'Car software update', about:'When Tesla has an update ready', wait:0, quiet:true, test:function(){ var u = part('vehicle_state').software_update || {}; return u.status === 'available' && ['The car has a software update', 'Install it from the car or the Tesla app' + (String(u.version || '').trim() ? '. Version ' + String(u.version).trim() : '') + '.']; } }
+];
+function parkedEmpty(){ return !driving() && !part('vehicle_state').is_user_present; }
+function atHome(){ return !!(S.place && /\bhome\b/i.test(S.place.saved_location || '')); }
+function freshAlerts(){ return { vin:null, since:{}, gone:{}, off:{}, log:[], mute:false, sawCharging:false }; }
+function loadAlerts(vin){
+  var a = freshAlerts(), old = null; if (!S.demo) { try { old = JSON.parse(store.get('alerts')); } catch(e){} }
+  if (old) { a.off = old.off || {}; a.mute = !!old.mute; if (old.vin === vin) { a.since = old.since || {}; a.gone = old.gone || {}; a.log = old.log || []; a.sawCharging = !!old.sawCharging; } }
+  a.vin = vin; S.al = a; S.live = []; S.tires = null; S.tiresAt = S.placeAt = 0;
+}
+function saveAlerts(){ if (!S.demo) store.set('alerts', JSON.stringify(S.al)); }
+function checkAlerts(){
+  var a = S.al, now = Date.now(), live = [], ring = false; if (!a || !S.st) return;
+  var cs = part('charge_state').charging_state; if (cs === 'Charging') a.sawCharging = true; else if (cs && cs !== 'Complete') a.sawCharging = false;
+  RULES.forEach(function(r){
+    var hit = !a.off[r.id] && r.test();
+    if (!hit) { delete a.since[r.id]; delete a.gone[r.id]; return; }
+    var s = a.since[r.id] || (a.since[r.id] = { t:now, told:false });
+    if (now - s.t < r.wait * 60000) return;
+    if (!s.told) { s.told = true; a.log.unshift({ id:r.id, title:hit[0], t:now }); a.log = a.log.slice(0, 30); if (!r.quiet) ring = true; }
+    if (!a.gone[r.id]) live.push({ id:r.id, title:hit[0], text:hit[1], act:r.fix ? r.fix() : r.act });
+  });
+  S.live = live; saveAlerts(); if (ring) chime();
+}
+/* Two soft notes. Silent from 9 PM to 8 AM. Android only allows sound after the screen has been touched once. */
+var audio = null;
+function chime(force){
+  var h = new Date().getHours(); if (!force && (S.al.mute || h >= 21 || h < 8)) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    [[659.3, 0], [880, .22]].forEach(function(n){ var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + n[1] + .03; o.type = 'sine'; o.frequency.value = n[0]; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.35, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + .9); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 1); });
+  } catch(e){}
+}
+async function alertData(){
+  var vin = S.vin, now = Date.now(), c = part('charge_state'); if (!vin) return;
+  if (!S.al.off.tire && now - S.tiresAt > 1800000) { S.tiresAt = now; try { var t = await read('/' + vin + '/tire_pressure?pressure_format=psi'); if (vin === S.vin) S.tires = t; } catch(e){} }
+  if (!S.al.off.plug && new Date().getHours() >= 20 && c.battery_level < 50 && !plugged() && now - S.placeAt > 600000) { S.placeAt = now; try { var p = await read('/' + vin + '/location'); if (vin === S.vin) S.place = p; } catch(e){} }
+  if (vin === S.vin) { checkAlerts(); draw(); }
+}
+function alertStrip(){
+  var L = S.live || []; if (!L.length || S.tab === 'alerts') return ''; var a = L[0];
+  return '<div class="alert" role="alert">' + ico('alerts') + '<div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span></div>' + (a.act ? '<button data-act="' + a.act[0] + '" class="hot"' + (S.busy[a.act[0]] ? ' disabled' : '') + '>' + a.act[1] + '</button>' : '') + (L.length > 1 ? '<button data-tab="alerts">' + (L.length - 1) + ' more</button>' : '') + '<button data-gone="' + a.id + '">Dismiss</button></div>';
 }
 function setupView(){
   return '<div class="setup panel stack"><div class="logo">Dad<b>/</b>Car</div><h1>Connect the car</h1><p class="note">Enter the access token from Tessie. You will find it under Settings, then Developer API.</p>' +
@@ -394,7 +464,7 @@ async function run(cmd, query, said, set, busyKey){
   else if (r.body === 'pin-wait') toast('Too many wrong PINs. Wait a minute and try again.', true);
   else if (r.status === 200) toast('The car refused' + (typeof body.reason === 'string' && body.reason ? ': ' + body.reason : '. Try again.'), true);
   else toast(problem(r), true);
-  draw();
+  checkAlerts(); draw();
   return good;
 }
 var tempT, limT;
@@ -408,8 +478,8 @@ function nudgeLimit(by){ var c = part('charge_state'), l = S.limit == null ? (c.
 var loading = false, visible = true;
 async function refresh(){
   if (loading || !S.vin) return; loading = true; var vin = S.vin, began = Date.now();
-  try { var s = await read('/' + vin + '/state'); if (vin === S.vin && !(S.hold && began < S.hold)) { S.st = s; S.fetched = Date.now(); } S.error = ''; } catch(e){ S.error = e.message; }
-  loading = false; draw();
+  try { var s = await read('/' + vin + '/state'); if (vin === S.vin && !(S.hold && began < S.hold)) { S.st = s; S.fetched = Date.now(); } S.error = ''; checkAlerts(); } catch(e){ S.error = e.message; }
+  loading = false; draw(); alertData();
 }
 async function loadMap(force){
   if (!S.vin || (!force && Date.now() - S.mapAt < 60000)) return; S.mapAt = Date.now(); S.mapErr = ''; var vin = S.vin;
@@ -430,7 +500,7 @@ async function loadHealth(force){
   catch(e){ S.healthErr = e.message; S.healthNext = Date.now() + 300000; }
   if (S.tab === 'car' || S.tab === 'health') draw();
 }
-function pick(car){ S.health = S.readings = S.points = null; S.healthNext = 0; S.healthErr = ''; S.vin = car.vin; S.st = car.last_state || null; S.fetched = Date.now(); S.place = S.map = S.drives = S.charges = null; S.mapAt = S.histAt = 0; S.temp = S.limit = null; if (!S.demo) store.set('vin', car.vin); }
+function pick(car){ loadAlerts(car.vin); S.health = S.readings = S.points = null; S.healthNext = 0; S.healthErr = ''; S.vin = car.vin; S.st = car.last_state || null; S.fetched = Date.now(); S.place = S.map = S.drives = S.charges = null; S.mapAt = S.histAt = 0; S.temp = S.limit = null; if (!S.demo) store.set('vin', car.vin); }
 async function start(){
   S.error = '';
   try { var r = await read('/vehicles'); S.cars = r.results || []; if (!S.cars.length) throw new Error('This Tessie account has no cars on it. Add the car in Tessie first.');
@@ -463,7 +533,10 @@ function pinOk(a){ if (a === 'ok') return true; toast(a === 'wait' ? 'Too many w
 async function newPin(old){ var a = await askPin('Choose a PIN','Four digits.'); if (a == null) return; var b = await askPin('Enter it again'); if (b == null) return; if (a !== b) { toast('Those did not match. Try again.', true); return; } if (pinOk(Portal.setPin(old, a))) { S.info.hasPin = true; toast('PIN saved'); draw(); } }
 document.addEventListener('click', function(ev){
   var b = ev.target.closest('button'); if (!b || b.disabled) return; var d = b.dataset;
-  if (d.kb) return typeKey(d.kb); if (d.box) return closeBox && closeBox(d.box === 'yes'); if (d.pad) return padTap && padTap(d.pad); if (d.tab) return go(d.tab);
+  if (d.kb) return typeKey(d.kb);
+  if (d.gone) { S.al.gone[d.gone] = 1; checkAlerts(); return draw(); }
+  if (d.rule) { if (d.rule === 'sound') { S.al.mute = !S.al.mute; if (!S.al.mute) chime(true); } else if (S.al.off[d.rule]) delete S.al.off[d.rule]; else S.al.off[d.rule] = 1; checkAlerts(); saveAlerts(); return draw(); }
+  if (d.box) return closeBox && closeBox(d.box === 'yes'); if (d.pad) return padTap && padTap(d.pad); if (d.tab) return go(d.tab);
   var a = d.act; if (!a) return; if (ACTS[a]) return ACTS[a]();
   var m = /^seat([LR]):(\d)$/.exec(a); if (m) { var f = m[1] === 'L' ? 'seat_heater_left' : 'seat_heater_right', n = +m[2]; return run('set_seat_heat', 'seat=' + (m[1] === 'L' ? 'front_left' : 'front_right') + '&level=' + n, (m[1] === 'L' ? 'Driver' : 'Passenger') + ' seat: ' + ['off','low','medium','high'][n], function(s){ s.climate_state[f] = n; }, a); }
   if (CMD[a]) run(a);
@@ -485,6 +558,7 @@ function demoRead(path){
   if (/\/state$/.test(path)) return demoState;
   if (/^\/battery_health/.test(path)) return { results:[{ vin:vin, odometer:31248, max_range:297.4, capacity:75.4, original_capacity:80, health_percent:94.2, degradation_percent:5.8 }] };
   if (/battery_health/.test(path)) { var L = []; for (var n = 0; n <= 48; n++) L.push({ timestamp:sec - (48 - n) * 30.4 * 86400, max_range:297.4 + 18 * Math.pow(1 - n / 48, 1.7) + (n === 48 ? 0 : 1.6 * Math.sin(n * 0.9)) }); return { result:{ max_range:297.4, capacity:75.4 }, results:L }; }
+  if (/tire_pressure/.test(path)) return { front_left_status:'normal', front_right_status:'normal', rear_left_status:'normal', rear_right_status:'normal' };
   if (/\/location$/.test(path)) return { address:'100 Example Street', saved_location:'Home' };
   if (/\/map/.test(path)) return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800"><rect width="900" height="800" fill="#141318"/><g stroke="#2f2b3a" fill="none"><path d="M-20 260H920M-20 560H920M210-20V820M640-20V820" stroke-width="22"/><path d="M-20 700C300 640 420 300 920 90" stroke-width="40"/></g><circle cx="450" cy="400" r="34" fill="#c9b6f2" stroke="#1b1430" stroke-width="10"/></svg>');
   var trips = [['Grocery store',4.2,14,2,5],['Home',4.4,16,2,4],['Work',11.8,27,5,26],['Home',12.1,33,6,17],['Hardware store',6.7,19,3,50],['Airport',38.5,52,14,98]];
