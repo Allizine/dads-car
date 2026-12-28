@@ -1,7 +1,7 @@
 dadscar-update
-17
+18
 5
-630df748ea608d964a8ea7c255dedee87fb3c59ffcc2565a571192ece21ebc4ae926999b777c7da55f51f51ddaa8feaf4933d4cd760ad380a47df0f56309ff1919eb65e5a94f1d10c0bdd3bf9f31ba08f8f621343c5224c422c27910901298eb696bce0235547998ff5c18f1519d3347803f3119b0ee6242bc824f94065b9f0b17f07fe7745742cf1e1d3d735c74cc5d65bf8f98b0b088b03d7595f60d6034371e2b36ccb822c44a7c2aef5ec5dbec955384f97b918c1097cc8f31bb40f9c72800bf55ee753265557dce9f520cad826cb88f957655cccbd0bf3a3560e2fb10f38ea9003e34da3c026265b1d76080b1b9bbe37d7f583c8fd0ad011081e31fba8d543b4ea603b07b36f70d01105741bcc869e5bc8556a9b47ea1bd695fc3d6918ecae3b3284ce0b53ac814c94a7f7c6166b730446b6166a9e723f953dba571e9175e093c29fbf78f8b52e15483702e76b24da21005c05b87fd11def2e37fa31c0590273d88693897c6ebc22eb90b38e1139eb09a31ff2f0df55d3f2ec30c450566
+50dae59146b937ddf52debea1e310602648857b0c269e1d8931f3d0785715963ea966df67c43012616262b6c8e6aa092719cf3bd4c8ba4af47545106a357fb3bdc713c651a7e57b4f24dd79536b1b50af4661c7440e9b706e6efc838116d78d09d224b63f255339ae98bb363178b15a404f90f2f5fb6d1e1eb17b4d27f8c583f95ac123f164bb0b044117fe93b85113583a7aa5025a728e6f7572773171b10b3d4e0bbe091faeadf5fb5c76df6abb25192210edfce212de3628415af1d7069321a28b0aa0fba14e444dd2eded39fe8ce27fcb1b250c52be2e1aa906e79590324e3afe008912e7a8a23a6524f17caf955ceb2f7fc58aa864b551f4c33d75775e6b573f512a594a2c99a1d76bbd546558090c44f310408ed52867f9019a0dd463144eaa307e2a658732642b118126968b3f00fb97e3e0d7ed135081eb969f50d28fa9091557d1d8748ef7726eb842a866225f937c7e3b5a8fb04aa4b72864f6c43e37458e9b156438297c769a0fa1c6ebad188bd5dd960f5330a5c555d477b22ea
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -210,6 +210,9 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 /* Clock */
 #clock{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 1.4s;cursor:pointer;overflow:hidden}
 #clock.show{opacity:1;visibility:visible}
+/* Dozing off: the car screen goes dark first, then the time rises out of it */
+.dozing #clock{transition:opacity .9s ease,visibility .9s}
+.dozing #clock .in{animation:soft 1.1s ease .75s both}
 /* Waking up: the time lifts and dissolves, then the car screen eases in behind it */
 .waking #clock{transition:opacity 1.15s ease-in-out .4s,visibility 0s linear 1.55s}
 .waking #clock .in{opacity:0;transform:translateY(-26px) scale(.97)!important;transition:opacity .75s ease,transform 1s ease}
@@ -237,7 +240,7 @@ main.wake .draw{animation-duration:1.3s;animation-delay:.8s}main.wake .floor i,m
 @media (min-width:1700px){#brief{font-size:30px}#voice{height:110px}.ready{font-size:120px}#clock .stats b{font-size:72px}#clock .stats{font-size:28px}#clock .day{font-size:44px}.mapcard{width:560px;padding:30px}.mapcard h1{font-size:46px}.tires b{font-size:48px}.tires div,.sws button{font-size:21px}.sws button{height:90px}.rules button,.rules b{font-size:23px}.alert b{font-size:28px}.alert span,.alert button{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
  /* A plain fade is gentle enough to keep, and an instant jump from the clock is jarring */
- #clock{transition:opacity 1.4s ease,visibility 1.4s!important}.waking #clock{transition:opacity 1.15s ease-in-out .4s,visibility 0s linear 1.55s!important}.waking #clock .in{transition:opacity .75s ease!important;transform:none!important}
+ #clock{transition:opacity 1.4s ease,visibility 1.4s!important}.dozing #clock{transition:opacity .9s ease,visibility .9s!important}.dozing #clock .in{animation:soft 1.1s ease .75s both!important}.waking #clock{transition:opacity 1.15s ease-in-out .4s,visibility 0s linear 1.55s!important}.waking #clock .in{transition:opacity .75s ease!important;transform:none!important}
  main.wake .split>*,main.wake .home>*,main.wake .mapcard{animation:soft 1s ease .6s both!important}}
 </style>
 </head>
@@ -614,7 +617,8 @@ function drawClock(){
 function clockCan(){ return P.clock && S.vin && S.st && !S.setup && !S.connecting && !closeBox; }
 var wakeT = 0, lightsUntil = 0; // Aurora's ribbon stays in front until the clock is nearly gone, then slips behind the main screen
 function showClock(on){
-  if (!!S.clockOn === on) return; S.clockOn = on; clearTimeout(wakeT); document.body.classList.toggle('waking', !on);
+  if (!!S.clockOn === on) return; S.clockOn = on; clearTimeout(wakeT); document.body.classList.toggle('waking', !on); document.body.classList.toggle('dozing', on);
+  if (on) wakeT = setTimeout(function(){ document.body.classList.remove('dozing'); }, 2100);
   if (!on) { lightsUntil = Date.now() + 1200; setTimeout(drawClock, 1250); store.set('clockAt', null); wakeT = setTimeout(function(){ document.body.classList.remove('waking'); drawClock(); }, 1700); }
   drawClock();
 }
