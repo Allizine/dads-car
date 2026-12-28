@@ -1,7 +1,7 @@
 dadscar-update
-10
+11
 5
-6d00524890f34cd64695f05d8f394ef4c9535c6f5342e9636b3a291e18d42afcf9efd13152f2dba1132381149c2df808343c2a5b33a1bfa43070870dacc2ce1e2ec550cd33d927be3f8dcdeab8d7a512ad0950ca8417d4ecd88114083ec2567dba51af300258bbceed15df76b1e5314d2c86e03739a0dedc3f5163bdd40da507e25d6ff6ebd68c184f9b26c3c8523592ae153207e242dd4043786b77bcc1f6ce9776509b160dda59a0173923fc2820125ab17d46616a42bd99fb030741543282121566d18341305d5c1cb27ecabdb39c18d4332c2edcecde0d3ef7f248811f25ea624e925c6f1421a8c5c49f4b159cf91d452ea1c283134d71c5c800d577bcb090640ccb0859f6acbb30ad92d7103beb0cd76214a72aa8255ecebaf76f0a78fc0971954aae25804f3c8e4cfe3e669d260a1868c4b79f8643cc3f491b5d24a38fa62c1bb3ea8803ce7145d8a1817e1b043ddd2857ed0df67f1718387b4e98462bb6027588cd622ad7b3053de90484ad41de1cec4296e98653e9e39705ce54991a
+e478d31a3198d07b0ae441abeeeb42d67cb0aa639a3207a53c1972e54ee0190c93d4a942a21a631acee3cbc97fb196103c86b9e88620b209ac9e5751bb8770d11570b64c29289f701d69a281ddc640796fd7d54f37d692a0fb27c0c125c7bc07c784f3e1489eec058ee45d48fcc7b509b61db15146170350c6a643050384e30201496b3049d12bd61038e433872739b9c201b70446157ca3bda10bf123b48e019d38522035a0bc6a344906298dd9f1ed727ebe41d78e221adcf65fa181b375480f100a2fffc6e05b693c7527a57bf7087701a081ce47fe50020f021e5f2902f302fb9b8250584f59e289bce3d0ecae017e8271d322471e3ccdd20e5cb927cec3cf31bea11d365fc9ef36383cc75256aac782ddd0884a62fad3b40041f7ffa98ca375969f452659fb5a887933006fa0a073e68d8842b7fb5200ef1687e462a2ea2fb76132f480d61363e556f9f15c795019be217ca9befd9038ce41a360daa0336183d075cb904b1e937094dfff0c1c02172f42de358e763178587977228cbb35
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,6 +142,16 @@ input{-webkit-user-select:text;user-select:text}
 #dim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;pointer-events:none;background:rgba(26,8,0,.5);opacity:0;transition:opacity 1.6s}#dim.on{opacity:1}
 .panel,.t{background:rgba(22,22,24,.78)}.t.on{background:var(--acc)}.t.busy{background:var(--s3)}
 
+/* Redline: candy red paint, gold trim, racing stripes */
+body.redline{--bg:#110305;--s1:#2c0a0e;--s2:#4c1218;--s3:#6b1a20;--line:#6e2226;--mut:#dcb9ae;--tx:#fff8ee;--bad:#ffb3a6}
+.redline .panel,.redline .t{background:linear-gradient(160deg,rgba(116,16,26,.86),rgba(48,8,13,.9) 62%)}
+.redline .panel{border-top:3px solid var(--acc)}
+.redline .t.on{background:var(--acc)}.redline .t.busy{background:var(--s3)}
+.redline .mapcard{background:rgba(58,9,15,.95);border-top:3px solid var(--acc)}
+.redline .floor i{background:linear-gradient(90deg,#d01c2e,var(--acc) 82%,#fff3d6);box-shadow:0 0 18px rgba(255,120,50,.7),0 0 70px 10px rgba(214,30,40,.4)}.redline .floor.low i{background:var(--bad)}
+.redline .cell i{background:linear-gradient(90deg,#c2182a,var(--acc))}
+.redline #sky:after,.redline #clock .glow:after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(115deg,transparent 60%,rgba(255,200,92,.10) 60% 60.6%,transparent 60.6% 61.6%,rgba(206,24,40,.30) 61.6% 69%,transparent 69% 70%,rgba(255,200,92,.10) 70% 70.6%,transparent 70.6%)}
+
 /* Motion: only when a screen opens, or in reply to a touch */
 .t,.key,nav button,.ring,.dial button,.alert button{transition:transform .14s ease-out,background-color .18s}
 .t:active,.key:active,nav button:active,.ring:active,.dial button:active,.alert button:active{transform:scale(.955)}
@@ -171,7 +181,7 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 .mapcard{position:absolute;left:20px;bottom:20px;width:380px;max-width:calc(100% - 40px);background:rgba(16,16,18,.93);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #000c}.mapcard .two{margin-top:10px}.mapcard h1{font-size:32px}.mapcard p{margin-top:4px;color:var(--mut)}
 .bars{display:block;width:100%;touch-action:none}.bars text{fill:var(--mut);font:600 14px Manrope,sans-serif}
 .tires{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:10px}.tires div{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--mut);font-size:16px}.tires b{display:block;font:800 32px/1.1 RedHat,sans-serif;letter-spacing:-.03em;color:var(--tx)}.tires b small{font-size:.5em;margin-left:.2em;letter-spacing:0}.tires .low{background:var(--acc);color:var(--ink)}.tires .low b{color:var(--ink)}
-.sws{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:10px;margin-top:10px}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
+.sws{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=redline]{background:linear-gradient(115deg,#c2182a 0 84%,#ffc85c 84% 89%,#c2182a 89%);background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
 .tl .badge.act{background:var(--acc);color:var(--ink);padding:9px 18px;margin-left:4px}
 @media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
 @media (orientation:portrait){.mapfull{margin:-4px -20px -16px;border-radius:0}#clock time{font-size:32vw}#clock .stats div{padding:0 24px}}
@@ -281,7 +291,9 @@ function crossAt(clientX){
   var p = P.reduce(function(a,b){ return Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a; }), left = Math.min(CH.w - CH.r - 170, Math.max(CH.l, p.x - 85));
   $('cross').innerHTML = '<path d="M' + p.x + ' ' + CH.t + 'V' + (CH.h - CH.b) + '" stroke="#a6a6ab"/><circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="var(--acc)" stroke="#141414" stroke-width="2"/><rect x="' + left + '" y="0" width="170" height="30" rx="8" fill="#2a2633"/><text x="' + (left + 85) + '" y="21" text-anchor="middle" style="fill:#f7f7f7">' + Math.round(p.r) + ' ' + du() + ', ' + p.label + '</text>';
 }
-function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g></svg>'; }
+/* Redline only: tachometer marks around the dials, with the last stretch in red */
+function ticks(){ var o = ''; for (var i = 0; i <= 45; i++) o += '<path d="M' + (i % 5 ? 197 : 195.5) + ' 100H200" transform="rotate(' + (135 + i * 6) + ' 100 100)" stroke="' + (i >= 38 ? '#ff4b45' : i % 5 ? '#94605a' : '#ffe3b0') + '" stroke-width="' + (i % 5 ? 1.2 : 2.2) + '"/>'; return '<g>' + o + '</g>'; }
+function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'redline' ? ticks() : '') + '</svg>'; }
 function chargeLine(){ var c = part('charge_state'); return c.charging_state === 'Charging' ? 'Charging to ' + (c.charge_limit_soc || 100) + '%, ' + (c.minutes_to_full_charge ? 'ready at ' + readyAt() : 'almost done') : c.charging_state === 'Complete' ? 'Finished charging' : plugged() ? 'Plugged in, not charging' : 'Not plugged in'; }
 function draw(){
   var f = document.activeElement && document.activeElement.getAttribute('data-act'), top = $('main').scrollTop, keep = $('token') && $('token').value, caret = $('token') ? $('token').selectionStart : 0;
@@ -453,7 +465,7 @@ function alertStrip(){
   return '<div class="alert" role="alert">' + ico('alerts') + '<div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span></div>' + (a.act ? '<button data-act="' + a.act[0] + '" class="hot"' + (S.busy[a.act[0]] ? ' disabled' : '') + '>' + a.act[1] + '</button>' : '') + (L.length > 1 ? '<button data-tab="alerts">' + (L.length - 1) + ' more</button>' : '') + '<button data-gone="' + a.id + '">Dismiss</button></div>';
 }
 /* ---- look: colors, daylight, night dimming, clock ---- */
-var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'] };
+var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], redline:['Redline','255,200,92','232,150,44','58,8,12','120,44,16','196,22,34'] };
 var P = { theme:'lavender', clock:true, dim:true, nightSentry:false };
 try { Object.assign(P, JSON.parse(store.get('look')) || {}); } catch(e){}
 function saveLook(){ store.set('look', JSON.stringify(P)); }
@@ -464,6 +476,8 @@ function paint(){
   var out = S.weather && S.weather.temperature != null ? S.weather.temperature : part('climate_state').outside_temp;
   if (h >= 5 && h < 8.5) g = ['255,140,84', '244,120,150']; else if (h >= 8.5 && h < 16.5) g = [t[5], t[2]]; else if (h >= 16.5 && h < 20) g = ['214,84,146', '118,84,214']; else g = ['66,46,150', '30,40,120'];
   if (out != null && out <= 0) g[1] = '84,176,236';
+  if (P.theme === 'redline') g = h >= 20 || h < 5 ? ['150,10,26', '120,50,10'] : ['214,20,36', '236,132,30'];
+  document.body.classList.toggle('redline', P.theme === 'redline');
   setVars({ '--g1':g[0], '--g2':g[1] });
   $('dim').className = P.dim && (h >= 22 || h < 6.5) && Date.now() - S.touched > 60000 ? 'on' : '';
 }
