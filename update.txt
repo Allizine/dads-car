@@ -1,7 +1,7 @@
 dadscar-update
-14
+15
 5
-cf51205f75e618d71a82df2704d8bddaca6790e242a3fbd212447aa5cdf76239e3e738db748f1ad46cef8488c63c47a289290b581151473d6dbae133d7adf375efe8d9690bcf5682b1ff29042c34c6ad1818ce0f51567a5d83d24c3a128e9cf2126f78f7bdf653d294c586d3406c6d7e1fcd2d383a74cf449e991b2c4b8484905c01b2e09d877efa3882d36db3988ebe7129beef7c77f96e468c8bf4bae3d663007ab2070dc19af13596f9ace71b7fc8f065438c2f0e86711fa55c1b9f0e71a3348fd5af88bcf9e1f7825952dddaabaa08a2ae39ae94217b6b47f5445802780ccb644f319b40d4128bd181a14eccb33ef13cd09f16647d906a782ebad3911ea6acaa68755a39a03a20729e13fe0bf54678a7916d933596997ecfa823c4611b41271c33cedd318f6fd5aa8f5500629634016d81bc7238a47743b3196722e3c47db868d7e6ec19851396cdb9cf9aef8f281bf1f98f4e7062676b4a9f77592d48abda610d4d57f1487a3f8c2c2bf931bf0a01c89f123b203bb432078f26ef09cf20
+5711dcabf4ed4506980541e62a0e9a099ee199d949f8780b6562705611e5982ea917a00bc4cebfe2451507a47c72c2e2b779077b2f8d481aaa9442ba683c20846fbd863b0387ec7afd061c0c8a515cbba1525b2d85f87105ee78aec882e3a3aff0693387604419ea3cbd1d1018b3dd3f5122fff6b9ea1a0936028a70699ec43686c04d1629192f5008ba4c06b6c04d8b24aa47e3a9c185e87ebf43521f486b538ec82da2a39711dde971b1c0a4d0255cfa2f495a6a83e8a024c756f660d142fe64beb248869a2bc8bacc819dc54e788fde5ef5202670a5848da1cf63adf8254228cd4abd52d03fa09e26830b9e6f5b8f573a491c352a997fbbab23b99c7f04fddcf0ae23afbdd6781444e1b84e7570e3b566cdf32f9f4fb30c441734267737b2cea5629408396e7340a760ee467b3dfa742924850b83ea71787ad8cdcead26cb8dc6ec7771227e8849c6f282f88710981ca7489adea714763248fda77c8f2e1157bdbf6b3eb3c45e2d82a52b9cacd3b25b2311e5971458b8b8facc544f46895c
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,16 +142,6 @@ input{-webkit-user-select:text;user-select:text}
 #dim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;pointer-events:none;background:rgba(26,8,0,.5);opacity:0;transition:opacity 1.6s}#dim.on{opacity:1}
 .panel,.t{background:rgba(22,22,24,.78)}.t.on{background:var(--acc)}.t.busy{background:var(--s3)}
 
-/* Redline: candy red paint, gold trim, racing stripes */
-body.redline{--bg:#110305;--s1:#2c0a0e;--s2:#4c1218;--s3:#6b1a20;--line:#6e2226;--mut:#dcb9ae;--tx:#fff8ee;--bad:#ffb3a6}
-.redline .panel,.redline .t{background:linear-gradient(160deg,rgba(116,16,26,.86),rgba(48,8,13,.9) 62%)}
-.redline .panel{border-top:3px solid var(--acc)}
-.redline .t.on{background:var(--acc)}.redline .t.busy{background:var(--s3)}
-.redline .mapcard{background:rgba(58,9,15,.95);border-top:3px solid var(--acc)}
-.redline .floor i{background:linear-gradient(90deg,#d01c2e,var(--acc) 82%,#fff3d6);box-shadow:0 0 18px rgba(255,120,50,.7),0 0 70px 10px rgba(214,30,40,.4)}.redline .floor.low i{background:var(--bad)}
-.redline .cell i{background:linear-gradient(90deg,#c2182a,var(--acc))}
-.redline #sky:after,.redline #clock .glow:after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(115deg,transparent 60%,rgba(255,200,92,.10) 60% 60.6%,transparent 60.6% 61.6%,rgba(206,24,40,.30) 61.6% 69%,transparent 69% 70%,rgba(255,200,92,.10) 70% 70.6%,transparent 70.6%)}
-
 /* Blueprint: grid paper, ink outlines, hatched fills */
 body.blueprint{--bg:#0b2d5e;--s1:#103768;--s2:rgba(218,236,255,.08);--s3:rgba(218,236,255,.24);--line:rgba(218,236,255,.38);--mut:#b4cdea;--tx:#f4f9ff;--bad:#ffb488}
 .blueprint:before{display:none}
@@ -219,7 +209,7 @@ main.enter .bars rect{animation:up .5s cubic-bezier(.3,.7,.2,1) both;transform-o
 .mapcard{position:absolute;left:20px;bottom:20px;width:380px;max-width:calc(100% - 40px);background:rgba(16,16,18,.93);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #000c}.mapcard .two{margin-top:10px}.mapcard h1{font-size:32px}.mapcard p{margin-top:4px;color:var(--mut)}
 .bars{display:block;width:100%;touch-action:none}.bars text{fill:var(--mut);font:600 14px Manrope,sans-serif}
 .tires{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:10px}.tires div{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--mut);font-size:16px}.tires b{display:block;font:800 32px/1.1 RedHat,sans-serif;letter-spacing:-.03em;color:var(--tx)}.tires b small{font-size:.5em;margin-left:.2em;letter-spacing:0}.tires .low{background:var(--acc);color:var(--ink)}.tires .low b{color:var(--ink)}
-.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button[data-theme=redline]{background:linear-gradient(115deg,#c2182a 0 84%,#ffc85c 84% 89%,#c2182a 89%);background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
 .tl .badge.act{background:var(--acc);color:var(--ink);padding:9px 18px;margin-left:4px}
 @media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
 @media (orientation:portrait){.mapfull{margin:-4px -20px -16px;border-radius:0}#clock time{font-size:32vw}#clock .stats div{padding:0 24px}}
@@ -330,8 +320,6 @@ function crossAt(clientX){
   var p = P.reduce(function(a,b){ return Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a; }), left = Math.min(CH.w - CH.r - 170, Math.max(CH.l, p.x - 85));
   $('cross').innerHTML = '<path d="M' + p.x + ' ' + CH.t + 'V' + (CH.h - CH.b) + '" stroke="#a6a6ab"/><circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="var(--acc)" stroke="#141414" stroke-width="2"/><rect x="' + left + '" y="0" width="170" height="30" rx="8" fill="#2a2633"/><text x="' + (left + 85) + '" y="21" text-anchor="middle" style="fill:#f7f7f7">' + Math.round(p.r) + ' ' + du() + ', ' + p.label + '</text>';
 }
-/* Redline only: tachometer marks around the dials, with the last stretch in red */
-function ticks(){ var o = ''; for (var i = 0; i <= 45; i++) o += '<path d="M' + (i % 5 ? 197 : 195.5) + ' 100H200" transform="rotate(' + (135 + i * 6) + ' 100 100)" stroke="' + (i >= 38 ? '#ff4b45' : i % 5 ? '#94605a' : '#ffe3b0') + '" stroke-width="' + (i % 5 ? 1.2 : 2.2) + '"/>'; return '<g>' + o + '</g>'; }
 /* Blueprint only: center lines, construction circles and fine graduations around the dials */
 function drafting(){
   var o = ''; for (var i = 0; i <= 54; i++) o += '<path d="M' + (i % 9 ? 197 : 194.5) + ' 100H200" transform="rotate(' + (135 + i * 5) + ' 100 100)" stroke-width="' + (i % 9 ? .7 : 1.4) + '"/>';
@@ -368,7 +356,7 @@ function flow(now){
     x.globalAlpha = Math.max(.3, Math.min(1, .76 + .15 * Math.sin(u * 3.4 - t * .7) + .1 * Math.sin(u * 27 + t * 1.1) + .07 * Math.sin(u * 63 - t * 1.7)));
     x.drawImage(strip, Math.round(11.5 + 11.5 * Math.sin(u * 6 + t * .23)), 0, 1, 160, i, y - h * .74, 1, h * .84); }
 }
-function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'redline' ? ticks() : P.theme === 'blueprint' ? drafting() : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
+function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'blueprint' ? drafting() : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
 function chargeLine(){ var c = part('charge_state'); return c.charging_state === 'Charging' ? 'Charging to ' + (c.charge_limit_soc || 100) + '%, ' + (c.minutes_to_full_charge ? 'ready at ' + readyAt() : 'almost done') : c.charging_state === 'Complete' ? 'Finished charging' : plugged() ? 'Plugged in, not charging' : 'Not plugged in'; }
 function draw(){
   var f = document.activeElement && document.activeElement.getAttribute('data-act'), top = $('main').scrollTop, keep = $('token') && $('token').value, caret = $('token') ? $('token').selectionStart : 0;
@@ -540,9 +528,10 @@ function alertStrip(){
   return '<div class="alert" role="alert">' + ico('alerts') + '<div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span></div>' + (a.act ? '<button data-act="' + a.act[0] + '" class="hot"' + (S.busy[a.act[0]] ? ' disabled' : '') + '>' + a.act[1] + '</button>' : '') + (L.length > 1 ? '<button data-tab="alerts">' + (L.length - 1) + ' more</button>' : '') + '<button data-gone="' + a.id + '">Dismiss</button></div>';
 }
 /* ---- look: colors, daylight, night dimming, clock ---- */
-var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], redline:['Redline','255,200,92','232,150,44','58,8,12','120,44,16','196,22,34'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'] };
+var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'] };
 var P = { theme:'lavender', clock:true, dim:true, nightSentry:false };
 try { Object.assign(P, JSON.parse(store.get('look')) || {}); } catch(e){}
+if (!THEMES[P.theme]) P.theme = 'lavender'; // a color that has since been removed
 function saveLook(){ store.set('look', JSON.stringify(P)); }
 function setVars(o){ for (var k in o) document.documentElement.style.setProperty(k, o[k]); }
 function paint(){
@@ -551,10 +540,9 @@ function paint(){
   var out = S.weather && S.weather.temperature != null ? S.weather.temperature : part('climate_state').outside_temp;
   if (h >= 5 && h < 8.5) g = ['255,140,84', '244,120,150']; else if (h >= 8.5 && h < 16.5) g = [t[5], t[2]]; else if (h >= 16.5 && h < 20) g = ['214,84,146', '118,84,214']; else g = ['66,46,150', '30,40,120'];
   if (out != null && out <= 0) g[1] = '84,176,236';
-  if (P.theme === 'redline') g = h >= 20 || h < 5 ? ['150,10,26', '120,50,10'] : ['214,20,36', '236,132,30'];
   if (P.theme === 'blueprint') g = h >= 20 || h < 5 ? ['20,66,128', '14,50,104'] : ['56,122,200', '72,146,214'];
   if (P.theme === 'aurora') { g = ['40,190,140', '112,78,214']; aurora(); lights(); }
-  ['redline','blueprint','aurora'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
+  ['blueprint','aurora'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
   setVars({ '--g1':g[0], '--g2':g[1] });
   $('dim').className = P.dim && (h >= 22 || h < 6.5) && Date.now() - S.touched > 60000 ? 'on' : '';
 }
