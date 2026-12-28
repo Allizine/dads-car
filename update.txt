@@ -1,7 +1,7 @@
 dadscar-update
-12
+13
 5
-a704ee5f03d1feaf80fc3a2a64da7303cd51d2e9b42128ab90ca32e91d4f60535e0283d44e0754568808de9cced75d155c0768a7e4fcf126714b7ee389c27f2f48908fc95e9fbe1f353e115006633a2dd24b49c64e97f42bf460523747a1e4eccb2d6e6fb3c86eb530cc9d87b9558511bb8a47d1149c9f455be3c61a565164d927d76029044f34f3d34f9897e963fc8c35a45b8358b76c08e0a7a63fad6480546d29a61aae5d8b31f3ac42f266f325e4905f3c32c7e05c5d750c9a5ca9479bffba9e9d8ff87d8ca29f086810ea0066c9be4409661aae536aae3ef81db70ddf8e3912be03cc6fdb09fce59823bcb80e11e0c94ba751afc7053169ada2fe67017f6d39b9459a9a680b7d2395997a85890a7f2f9bec6c86ddca03ce51301c040c4001b0385d05018341722914b440ab278b3a4f3578327e9572494dc0d923f82ef8c9b3253ad9a367eb5f1093e976f9323b059a57a07b36eff3dac8385a1556989e25b94844a01dbe91731ebeb480f35428ae373be9ffdddd7af64b4e35af8a818c
+7a855cc741e192eda85cd8dfbb329cdcf01cb0be3523248673d407cb52e9f7cbed07e6ce8c886d03f428b3bc47b2c018a5d33a4b1dfefdb75990be8242ffb4847070c8670cd089fb01b76489dda230f20fef845f7cdbf230d97d507bcb1c1db9981c38974b48f22b3f69f7643496f98961cf6211ed1439a549a8521de972a9c62bc2f09411b140ce899bafbc1887611e64e87e42cebd2790373a7e9fca2a7076f50a209c7a5de5d626b7498253eed60bcbe70794c86ca167379ef633210fc9e77f42d931950cb976055cdedd8fbd39ae9e2236aa474c02c46a10bba87a8839a781d212afe8d523da9338dd3f8783e0cf960ed874b91682defb53ada50380793a654a0ff3736880c15bf4be6ed80f6fd8baa12371572186deaea358d938b756c526e22d70f18b207f78643c462e8ab168d82781c93510903938736ff965534114d496b267c64613c82ab2b58d3ff9772f34cb3b5f4b65c14e7ac926f398e1e97e6dae282d61fa534412429007a413a1fee1844d85a1d53b3984b868ba87edfb76
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -174,14 +174,17 @@ body.blueprint{--bg:#0b2d5e;--s1:#103768;--s2:rgba(218,236,255,.08);--s3:rgba(21
 .blueprint #toast.bad{color:#40180a}
 
 /* Aurora: night sky, two drifting curtains of light, glass panels */
+.aurora .heroes{align-self:end;padding-bottom:26px}
+.aurora .temps{background:rgba(6,15,24,.88);border-radius:16px;padding:8px 16px;top:0}
+.aurora #clock{justify-content:flex-end;padding-bottom:7vh}.aurora #clock time{font-size:min(25vw,35vh)}
+@media (orientation:portrait){.aurora #clock time{font-size:32vw}.aurora #clock{padding-bottom:16vh}}
 body.aurora{--bg:#050b14;--s1:#0c1822;--s2:rgba(150,225,215,.1);--s3:#174138;--line:rgba(150,225,215,.2);--mut:#a9c3c6;--tx:#f2fbf8}
 .aurora:before{display:none}
 .aurora #sky,.aurora #clock .glow{background:var(--ridge) 50% 100%/100% 25% no-repeat,var(--stars) 50% 0/cover,linear-gradient(#050a16,#08202a 78%,#0b2a30)}
-.aurora #sky:before,.aurora #sky:after,.aurora #clock .glow:before,.aurora #clock .glow:after{content:'';position:absolute;top:0;left:-14%;width:128%;height:88%;background:var(--rib1) 50% 50%/100% 100%;will-change:transform,opacity;animation:drift1 70s ease-in-out var(--d,0s) infinite alternate}
-.aurora #sky:after,.aurora #clock .glow:after{background-image:var(--rib2);animation:drift2 90s ease-in-out var(--d,0s) infinite alternate}
-.aurora #sky:before,.aurora #sky:after{height:80%}
-@keyframes drift1{0%{transform:translateX(-7%) scaleY(.92);opacity:.95}50%{opacity:.6}100%{transform:translateX(7%) scaleY(1.08);opacity:1}}
-@keyframes drift2{0%{transform:translateX(8%) scaleY(1.06);opacity:.45}50%{opacity:.95}100%{transform:translateX(-8%) scaleY(.94);opacity:.55}}
+.aurora #sky:before,.aurora #sky:after,.aurora #clock .glow:before,.aurora #clock .glow:after{content:'';position:absolute;top:0;left:-14%;width:128%;height:37%;background:var(--rib1) 0 0/100% 100%;transform-origin:50% 0;will-change:transform,opacity;animation:drift 70s ease-in-out var(--d,0s) infinite alternate}
+.aurora #sky:after,.aurora #clock .glow:after{background-image:var(--rib2);animation:drift 70s ease-in-out var(--d,0s) infinite alternate,shimmer 21s ease-in-out var(--d,0s) infinite alternate}
+@keyframes drift{from{transform:translateX(-8%) scaleY(.9)}to{transform:translateX(8%) scaleY(1)}}
+@keyframes shimmer{from{opacity:.25}to{opacity:1}}
 .aurora.clocked #sky:before,.aurora.clocked #sky:after{animation-play-state:paused}
 .aurora .panel,.aurora .t{background:rgba(7,18,28,.8);border-color:rgba(150,225,215,.22)}.aurora .mapcard{background:rgba(7,18,28,.95)}
 .aurora .t.on{background:var(--acc)}.aurora .t.busy{background:var(--s3)}
@@ -337,17 +340,20 @@ function drafting(){
   var o = ''; for (var i = 0; i <= 54; i++) o += '<path d="M' + (i % 9 ? 197 : 194.5) + ' 100H200" transform="rotate(' + (135 + i * 5) + ' 100 100)" stroke-width="' + (i % 9 ? .7 : 1.4) + '"/>';
   return '<g fill="none" stroke="#dcecff">' + o + '<g stroke-width=".6" opacity=".42"><circle cx="100" cy="100" r="79"/><path d="M4 100H196M100 2V182" stroke-dasharray="16 3 3 3"/><path d="M37.800 162.200 28 172M162.200 162.200 172 172"/></g></g>';
 }
-/* Aurora only: paints the stars, ridge and two light curtains once, small, then CSS drifts them slowly */
+/* Aurora only: paints the stars, ridge and one light curtain (plus its shimmer) once, small, then CSS drifts them slowly */
 var painted = false;
 function aurora(){
   if (painted) return; painted = true;
   var seed = 7, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   var make = function(w, h, f){ var c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return 'url(' + c.toDataURL() + ')'; };
-  var curtain = function(low, high, base, sway, tall, ph){ return function(x, w, h){
-    for (var i = 0; i < w; i++) { var u = i / w, y = h * (base + sway * Math.sin(u * 5.2 + ph) + sway * .45 * Math.sin(u * 12.5 + ph * 2)), ray = .62 + .2 * Math.sin(u * 61 + ph) + .18 * Math.sin(u * 143 + ph * 3), edge = Math.min(1, u * 5, (1 - u) * 5), H = h * tall * (.7 + .3 * Math.sin(u * 8 + ph)), g = x.createLinearGradient(0, y + h * .05, 0, y - H);
-      g.addColorStop(0, 'rgba(' + low + ',0)'); g.addColorStop(.12, 'rgba(' + low + ',' + (.78 * ray * edge).toFixed(3) + ')'); g.addColorStop(.45, 'rgba(' + low + ',' + (.3 * ray * edge).toFixed(3) + ')'); g.addColorStop(.72, 'rgba(' + high + ',' + (.2 * ray * edge).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + high + ',0)');
-      x.fillStyle = g; x.fillRect(i, 0, 1.5, h); } }; };
-  setVars({ '--rib1':make(480, 270, curtain('64,226,150', '128,84,230', .5, .1, .46, .6)), '--rib2':make(480, 270, curtain('72,206,190', '176,96,232', .36, .08, .36, 3.1)),
+  /* Both layers follow the same curve, so they read as one band. Its lower edge stays above the big numbers. */
+  var edge = function(u){ return .67 + .115 * Math.sin(u * 5.4 + .5) + .05 * Math.sin(u * 11.3 + 2.2); };
+  var mix = function(a, b, t){ return a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }).join(','); };
+  var curtain = function(shimmer){ return function(x, w, h){
+    for (var i = 0; i < w; i++) { var u = i / w, y = h * edge(u), t = .5 + .5 * Math.sin(u * 7 + 1), low = mix([58,232,146], [70,214,196], t), high = mix([124,84,236], [186,92,226], t), fine = .5 + .3 * Math.sin(u * 96) + .2 * Math.sin(u * 211 + 1), k = shimmer ? fine * fine * .55 : .86 + .09 * Math.sin(u * 23) + .05 * Math.sin(u * 57), g = x.createLinearGradient(0, y + h * .1, 0, y - h * .8);
+      [[0, low, 0], [.07, low, .3], [.14, low, .8], [.3, low, .52], [.52, high, .4], [.78, high, .2], [1, high, .04]].forEach(function(c){ g.addColorStop(c[0], 'rgba(' + c[1] + ',' + (c[2] * k).toFixed(3) + ')'); });
+      x.fillStyle = g; x.fillRect(i, 0, 1, h); } }; };
+  setVars({ '--rib1':make(640, 220, curtain(false)), '--rib2':make(640, 220, curtain(true)),
     '--stars':make(1280, 800, function(x, w, h){ for (var i = 0; i < 170; i++) { var d = Math.pow(rnd(), 1.7); x.fillStyle = 'rgba(226,240,255,' + ((.2 + rnd() * .5) * (1 - d * .75)).toFixed(2) + ')'; x.beginPath(); x.arc(rnd() * w, d * h * .7, .4 + rnd() * .75, 0, 7); x.fill(); } }),
     '--ridge':make(1280, 200, function(x, w, h){ [['#0a1a26', 70, 34, 2.1], ['#050d15', 118, 26, 5.4]].forEach(function(m){ x.fillStyle = m[0]; x.beginPath(); x.moveTo(0, h); for (var i = 0; i <= w; i += 4) x.lineTo(i, m[1] + m[2] * Math.sin(i / 210 + m[3]) + m[2] * .5 * Math.sin(i / 83 + m[3] * 2) + m[2] * .16 * Math.sin(i / 21)); x.lineTo(w, h); x.fill(); }); }) });
 }
