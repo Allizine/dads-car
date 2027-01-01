@@ -1,7 +1,7 @@
 dadscar-update
-19
+20
 5
-8bcf2ce24880570580a29b4543948c10cf87dabb800b1a62bb728f2cddb32dddb6650ced946789a16c4b3c8fcacbf76b706850fe39366f25f26bb8bf5af27dbba75b6dac224b1eecd0730ebcf5c89dd9542b1b6ca9a0ffc4ee206a39e52b47adef1357c1d73aba04b08e0739ed785ea055726e7b871296f238c2d504bdec8469d5774133886415474c2eba1b517917f03642dfa5c4e9beb6f67c70d3cce8a6028f52fa12cd2a1d2b438eb5dc7a7150b9c0af75ce5d901c5be27b2de7ef00deafbf0ad90e06c28e36d77bd72ae14606b0a8caaeabe98f679c8b2f55ed838229dd45d7d733581ba47998b829c87921a53470c017a387009e709dc1f4db38f825714d06c110be7ff61472d510e7e623a2c85a4271d829c816d080937b737d2a86737e64488d5976724d4e3c3d8a0361c7256a22bf66fda6f8ecae8b567b0a0648d579d9c476c953cf599025f06549b1b942b1e51e69291fbce9a0be66c0c0ddaf855a54e33ae005585d8155a84fa140c841457fe14cabfcc2f5beeda044d0e3705f
+9195c067e386e1fd95210af153083063df7c5f1dadba47fa6b8398d98984d734cdb1c49b22ea9afdcc4bed637b59822026a1eb83a738eb5441e49c9d746baf81c97f77f6539ac2265075c1a4f418403090441e2b515b060ca9f3a14046ae5cb63380696d9f4d640598f8b9d772ea25f429ee1227d0d6b917efcccc6b306fdab736b04d56e08f7478be886e488a233b35cb12bc02543d0b05ec06980de5584a22659772b1a7eba48ccb6907e91a8b9537b78f581e5bb0d6d5ef27d2903ad00b23feb47fe0bc0e9984f09d6138df795c53dad98c819141d36f829e1e68977b78253facf063323caee4e6b8dd46d4033a6db604420e36b890843ce7c1eb3aade710cc2acf05d1cb3e2ed56b096cff7a8c1547d31879eb0eb043b37be083761fbd640949ac38eead0a2ca6d57a5b8fb99c2d9e092d3a51cda764afbcca841cefd72da4ae0696c23a7dfd10c30deed6630d21f5f7ed8da93a91c9133d075782f0934f73bec606cabf45ca37ababcb652d7052df257e19f25ebdce2bb6a638df8fbc4f
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +66,7 @@ nav button.on{background:var(--acc);color:var(--ink)}
 .alert{flex:none;display:flex;align-items:center;background:var(--acc);color:var(--ink);border-radius:18px;padding:10px 12px 10px 18px;margin-bottom:10px}
 .alert .txt{flex:1;min-width:0;margin:0 14px}.alert b{display:block;font-size:20px;line-height:1.2}.alert span{font-size:16px;color:var(--ink2)}
 .alert button{background:rgba(0,0,0,.13);border-radius:12px;font-weight:700;padding:0 18px;min-height:52px;margin-left:8px;white-space:nowrap}.alert button.hot{background:var(--ink);color:#fff}
-nav button{position:relative}.dot{position:absolute;top:8px;right:22%;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--ink);font:800 14px/22px Manrope,sans-serif;text-align:center;padding:0 6px}nav button.on .dot{background:var(--ink);color:#fff}
+nav button{position:relative}.dot{position:absolute;top:8px;right:22%;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:var(--ink);font:800 14px/22px Manrope,sans-serif;text-align:center;padding:0 6px}nav button.on .dot{background:var(--ink);color:#fff}.dot{text-shadow:none!important}
 .now{background:var(--bg);border-radius:16px;padding:16px}.now .two{margin-top:12px}.now b{font-size:20px}
 .rules{margin-top:6px}.rules button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 0;border-top:1px solid var(--line);color:var(--mut);font-size:16px}.rules button:first-child{border:0}.rules b{display:block;color:var(--tx);font-size:18px}
 .sw{flex:none;width:56px;height:32px;border-radius:16px;background:#3a3a3e;position:relative;margin-left:16px}.sw:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}[aria-checked=true] .sw{background:var(--acc2)}[aria-checked=true] .sw:after{left:28px}
@@ -195,6 +195,47 @@ body.beacon{--bg:#030d12;--s1:#08191f;--s2:rgba(134,232,244,.09);--s3:#0f4651;--
 .beacon #clock time{font-size:min(28vw,42vh)}
 .beacon .cell i{background:linear-gradient(90deg,#0f6d80,var(--acc))}.beacon .cell u{background:#ffc266}
 
+/* Scenes along the bottom: Neon, Space, Cockpit. The clock moves up to leave them room. */
+#scene{display:none}.neon #scene,.space #scene,.cockpit #scene{display:block;position:fixed;left:0;bottom:0;width:100%;height:30%;z-index:-1;pointer-events:none}.neon.clocked #scene,.space.clocked #scene,.cockpit.clocked #scene{z-index:5}
+.neon #clock,.space #clock,.cockpit #clock{justify-content:flex-start;padding-top:8vh}.neon #clock time,.space #clock time,.cockpit #clock time{font-size:min(25vw,34vh)}.neon #clock .stats,.space #clock .stats,.cockpit #clock .stats{margin-top:3.5vh}.neon #clock .say,.space #clock .say,.cockpit #clock .say{margin-top:2.5vh}
+@media (orientation:portrait){.neon #clock,.space #clock,.cockpit #clock{padding-top:17vh}.neon #clock time,.space #clock time,.cockpit #clock time{font-size:32vw}}
+/* Neon */
+body.neon{--bg:#0e0524;--s1:#1c0b3c;--s2:rgba(255,138,220,.11);--s3:#5b2390;--line:rgba(255,138,220,.26);--mut:#cdb4e4;--tx:#fff5fd;--bad:#ffd166}
+.neon:before{display:none}.neon #sky,.neon #clock .glow{background:radial-gradient(70% 60% at 50% 84%,rgba(255,70,170,.34),transparent 70%),linear-gradient(#0e0524,#1f0a4a 60%,#4a1470 82%)}
+.neon .panel,.neon .t,.neon .mapcard,.neon .box{background:rgba(24,8,54,.86);border-color:rgba(255,138,220,.4)}.neon .t.on{background:var(--acc)}.neon .t.busy{background:var(--s3)}
+.neon .range,.neon #clock time{background:linear-gradient(#fff 22%,#ffd27a 50%,#ff5cc0 84%);-webkit-background-clip:text;background-clip:text}
+.neon .floor i,.neon .cell i{background:linear-gradient(90deg,#7a3cf0,#ff5cc0 70%,#ffd27a)}.neon .floor i{box-shadow:0 0 18px rgba(255,92,192,.8),0 0 60px 8px rgba(150,70,240,.45)}.neon .floor.low i{background:var(--bad)}
+@media (orientation:landscape){.neon nav button:not(.on),.space nav button:not(.on){text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 3px var(--bg)}}
+/* Cockpit */
+body.cockpit{--bg:#0a0a09;--s1:#121210;--s2:#1d1b16;--s3:#4a3710;--line:#3b3526;--mut:#b9ab8c;--tx:#fff3dc;--bad:#ff7a5c}
+.cockpit:before{display:none}.cockpit #sky,.cockpit #clock .glow{background:radial-gradient(70% 60% at 50% 34%,#1b1913,#0a0a09 75%)}
+.cockpit .panel,.cockpit .t,.cockpit .mapcard,.cockpit .box{background:linear-gradient(#171612,#0f0e0c);border:1.5px solid #4b4331;border-radius:8px;box-shadow:inset 0 1px 0 #6a5f45}.cockpit .key,.cockpit nav button,.cockpit .dial button,.cockpit .seg,.cockpit .badge,.cockpit .alert,.cockpit .alert button{border-radius:7px}
+.cockpit .t.on,.cockpit .key.on,.cockpit .key.go{background:linear-gradient(#ffcf7c,#ffb02e);box-shadow:0 0 22px rgba(255,176,46,.4)}.cockpit .t.busy,.cockpit .key.busy{background:var(--s3)}
+.cockpit .range,.cockpit #clock time{background:linear-gradient(#ffd88f,#ffb02e);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 16px rgba(255,160,30,.28))}
+.cockpit .ring svg,.cockpit .arc svg{overflow:visible}.cockpit .ring circle,.cockpit .arc circle{stroke-width:3}.cockpit .ring circle:first-child,.cockpit .arc circle:first-child{stroke:#3b3526}
+.cockpit .floor i,.cockpit .cell i{background:repeating-linear-gradient(90deg,#ffb02e 0 12px,transparent 12px 15px)}.cockpit .floor i{box-shadow:0 0 16px rgba(255,160,30,.35);border-radius:0}.cockpit .floor{border-radius:2px;height:16px}.cockpit .floor.low i{background:repeating-linear-gradient(90deg,var(--bad) 0 12px,transparent 12px 15px)}
+/* Carbon */
+body.carbon{--bg:#0d0e10;--s1:#17181b;--s2:#25272c;--s3:#434852;--line:#3a3e45;--mut:#aab0ba;--tx:#f7f9fb;--bad:#ff9c8c}
+.carbon:before{display:none}.carbon #sky,.carbon #clock .glow{background:radial-gradient(75% 65% at 42% 30%,rgba(150,160,176,.2),transparent 70%),linear-gradient(45deg,#15171a 25%,transparent 25% 75%,#15171a 75%) 0 0/10px 10px,linear-gradient(45deg,#15171a 25%,transparent 25% 75%,#15171a 75%) 5px 5px/10px 10px,#0c0d0f}
+.carbon .panel,.carbon .t,.carbon .mapcard,.carbon .box{background:linear-gradient(165deg,#2b2e33,#17191c 46%,#121315);border:1px solid #454a53;border-top-color:#8b929e}
+.carbon .t.on,.carbon .key.on,.carbon .key.go,.carbon nav button.on{background:linear-gradient(165deg,#fff,#bfc6d0 55%,#98a0ac)}.carbon .t.busy,.carbon .key.busy{background:var(--s3)}
+.carbon .range,.carbon #clock time{background:linear-gradient(#fff 24%,#aeb6c2 50%,#f3f6fa 56%,#8f97a4 88%);-webkit-background-clip:text;background-clip:text}
+.carbon .floor i,.carbon .cell i{background:linear-gradient(#fff,#a9b1bd 55%,#7f8794)}.carbon .floor i{box-shadow:0 0 22px rgba(210,220,235,.3)}.carbon .floor.low i{background:var(--bad)}.carbon .floor u,.carbon .cell u{background:#ff4b3e}
+/* Vintage */
+body.vintage{--bg:#1d0f07;--s1:#2a180d;--s2:#43291a;--s3:#7a5233;--line:#5c3c26;--mut:#d8bf9d;--tx:#fff6e4;--bad:#ff9a7a}
+.vintage:before{display:none}.vintage #sky,.vintage #clock .glow{background:radial-gradient(80% 75% at 46% 36%,transparent,rgba(12,5,1,.62)),var(--wood) 50% 50%/cover}
+.vintage .panel,.vintage .mapcard,.vintage .box{background:linear-gradient(#33200f,#22130a);border:2px solid #b9b2a8;box-shadow:0 0 0 1px #4a4540,0 18px 50px #000a,inset 0 0 0 1px #140a04}
+.vintage .t{background:linear-gradient(#fbf2dd,#e9d8b4);border:0;box-shadow:0 5px 0 #a8916a,0 10px 20px #0009;color:#2c1a0e}.vintage .t svg{color:#8c2f1d}.vintage .t span{color:#6b4c33}.vintage .t.on{background:linear-gradient(#a8392a,#862518);box-shadow:0 2px 0 #561509;color:#fff3e0}.vintage .t.on svg,.vintage .t.on span{color:#ffe0c4}.vintage .t.busy{background:var(--s3);color:#fff6e4}.vintage .t.busy svg,.vintage .t.busy span{color:#ffe9c8}.vintage .t[disabled]:not(.busy){opacity:.6}
+.vintage .ring svg,.vintage .arc svg{overflow:visible}.vintage .ring>svg>g:first-child,.vintage .arc>svg>g:first-child{display:none}.vintage .ring,.vintage .arc .mid,.vintage .arc .mid p{color:#6b4c33}.vintage .ring b,.vintage .arc .huge{color:#2c1a0e}.vintage .arc{padding:12px 0 34px}
+.vintage .range,.vintage #clock time{background:linear-gradient(#fffaf0 35%,#e7cd98);-webkit-background-clip:text;background-clip:text}
+.vintage .floor,.vintage .cell{background:#120903;box-shadow:0 0 0 2px #b9b2a8}.vintage .floor i,.vintage .cell i{background:linear-gradient(#fbf0d6,#d9bd84)}.vintage .floor i{box-shadow:none}.vintage .floor.low i{background:var(--bad)}.vintage .floor u,.vintage .cell u{background:#e0402c}
+/* Space */
+body.space{--bg:#050817;--s1:#0b1230;--s2:rgba(166,202,255,.1);--s3:#274285;--line:rgba(166,202,255,.2);--mut:#aebfe2;--tx:#f6f9ff;--bad:#ffb08a}
+.space:before{display:none}.space #sky,.space #clock .glow{background:var(--dust) 50% 0/100% 30% no-repeat,radial-gradient(60% 46% at 84% 8%,rgba(112,66,190,.3),transparent 70%),linear-gradient(#050817,#0a1230)}
+.space .panel,.space .t,.space .mapcard,.space .box{background:rgba(8,15,42,.86);border-color:rgba(166,202,255,.28)}.space .t.on{background:var(--acc)}.space .t.busy{background:var(--s3)}
+.space .range,.space #clock time{background:linear-gradient(#fff 35%,#8fb6ff);-webkit-background-clip:text;background-clip:text}
+.space .ring circle[stroke],.space .arc circle[stroke]{stroke-width:5}.space .ring svg,.space .arc svg{overflow:visible}.moon{transform-origin:100px 100px;animation:orbit 36s linear infinite}@keyframes orbit{to{transform:rotate(360deg)}}
+
 /* Motion: only when a screen opens, or in reply to a touch */
 .t,.key,nav button,.ring,.dial button,.alert button{transition:transform .14s ease-out,background-color .18s}
 .t:active,.key:active,nav button:active,.ring:active,.dial button:active,.alert button:active{transform:scale(.955)}
@@ -233,7 +274,7 @@ main.wake .draw{animation-duration:1.3s;animation-delay:.8s}main.wake .floor i,m
 .mapcard{position:absolute;left:20px;bottom:20px;width:380px;max-width:calc(100% - 40px);background:rgba(16,16,18,.93);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 20px 60px #000c}.mapcard .two{margin-top:10px}.mapcard h1{font-size:32px}.mapcard p{margin-top:4px;color:var(--mut)}
 .bars{display:block;width:100%;touch-action:none}.bars text{fill:var(--mut);font:600 14px Manrope,sans-serif}
 .tires{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px;margin-top:10px}.tires div{background:var(--bg);border-radius:14px;padding:12px 16px;color:var(--mut);font-size:16px}.tires b{display:block;font:800 32px/1.1 RedHat,sans-serif;letter-spacing:-.03em;color:var(--tx)}.tires b small{font-size:.5em;margin-left:.2em;letter-spacing:0}.tires .low{background:var(--acc);color:var(--ink)}.tires .low b{color:var(--ink)}
-.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=beacon]{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(134,232,244,.34) 5px 7px) 0 50%/100% 40% no-repeat,#06313b;background-clip:padding-box;color:#e8fcff;text-shadow:0 0 5px #06313b,0 0 5px #06313b}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);grid-gap:10px;margin-top:10px}.sws button[data-theme=neon]{background:linear-gradient(#ffb46a,#ff4fb4 55%,#5a1fa8);background-clip:padding-box;color:#2a0530}.sws button[data-theme=cockpit]{background:#15130e;box-shadow:inset 0 0 0 2px #ffba48;color:#ffba48}.sws button[data-theme=carbon]{background:linear-gradient(120deg,#33373d,#8f97a3 48%,#2b2e34);background-clip:padding-box;color:#fff;text-shadow:0 0 5px #000,0 0 4px #000}.sws button[data-theme=vintage]{background:linear-gradient(#f4e4c4 82%,#7a4722 82%);background-clip:padding-box;color:#2c1a0e}.sws button[data-theme=space]{background:radial-gradient(120% 120% at 50% 155%,#6ea6ff 0 52%,#16306e 58%,#060b1e 75%);background-clip:padding-box;color:#e8f0ff}.sws button[data-theme=beacon]{background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(134,232,244,.34) 5px 7px) 0 50%/100% 40% no-repeat,#06313b;background-clip:padding-box;color:#e8fcff;text-shadow:0 0 5px #06313b,0 0 5px #06313b}.sws button[data-theme=aurora]{background:linear-gradient(100deg,#0c5c4a,#2fc894 45%,#7c5cd6);background-clip:padding-box;color:#03140f}.sws button[data-theme=blueprint]{background:linear-gradient(#ffffff2e 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff2e 1px,transparent 1px) 0 0/10px 10px,#17498c;background-clip:padding-box;color:#fff}.sws button{height:64px;border-radius:14px;background:var(--c);color:#15131a;font-weight:700;font-size:15px;border:4px solid transparent;background-clip:padding-box}.sws button[aria-pressed=true]{border-color:#fff}
 .tl .badge.act{background:var(--acc);color:var(--ink);padding:9px 18px;margin-left:4px}
 @media (max-height:680px) and (orientation:landscape){.ready{font-size:58px}#brief{font-size:17px;margin-top:3px}#voice{height:46px;margin-bottom:4px}#clock .stats b{font-size:36px}#clock .stats{font-size:16px}.mapcard{width:320px;padding:14px}.mapcard h1{font-size:25px}.tires b{font-size:24px}.tires div{padding:8px 12px;font-size:14px}.sws button{height:48px;font-size:13px}.tl .badge.act{padding:7px 14px}}
 @media (orientation:portrait){.mapfull{margin:-4px -20px -16px;border-radius:0}#clock time{font-size:32vw}#clock .stats div{padding:0 24px}}
@@ -247,6 +288,7 @@ main.wake .draw{animation-duration:1.3s;animation-delay:.8s}main.wake .floor i,m
 <body>
 <div id="sky"></div>
 <canvas id="lights" width="220" height="80"></canvas>
+<canvas id="scene"></canvas>
 <main id="main"></main>
 <nav id="nav"></nav>
 <div id="veil" role="dialog" aria-modal="true"></div>
@@ -411,7 +453,54 @@ function drawWave(){
     x.strokeStyle = on ? 'rgba(' + rgb + ',' + (.6 + .4 * a).toFixed(2) + ')' : 'rgba(150,200,210,.26)'; x.beginPath(); x.moveTo(X, h / 2 - H / 2); x.lineTo(X, h / 2 + H / 2 + .01); x.stroke(); }
   x.strokeStyle = '#ffc266'; x.lineWidth = 3; x.beginPath(); x.moveTo(Math.min(w - 2, lim * w), 4); x.lineTo(Math.min(w - 2, lim * w), h - 4); x.stroke();
 }
-function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'blueprint' ? drafting() : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
+/* Cockpit and Vintage: a gauge face with marks around it and a needle */
+function gauge(frac){
+  var o = '', v = P.theme === 'vintage', dark = v ? '#2c1a0e' : '#ffe2b0', i;
+  for (i = 0; i <= 50; i++) o += '<path d="M' + (i % 5 ? (v ? 188 : 191) : (v ? 181 : 186)) + ' 100H' + (v ? 194 : 198) + '" transform="rotate(' + (135 + i * 5.4) + ' 100 100)" stroke="' + (i < 9 ? (v ? '#b3261a' : '#ff6a4a') : dark) + '" stroke-width="' + (i % 5 ? 1.1 : 2.6) + '"/>';
+  var f = Math.max(0, Math.min(1, frac || 0));
+  return (v ? '<circle cx="100" cy="100" r="104" fill="url(#chrome)"/><circle cx="100" cy="100" r="98.500" fill="url(#face)"/><defs><linearGradient id="chrome" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8d8a86"/><stop offset=".52" stop-color="#f4f1ec"/><stop offset="1" stop-color="#5b5753"/></linearGradient><radialGradient id="face"><stop offset="0" stop-color="#fbf3df"/><stop offset=".8" stop-color="#efe0bf"/><stop offset="1" stop-color="#cdb88d"/></radialGradient></defs>' : '') + o +
+    '<g transform="rotate(' + (135 + f * 270) + ' 100 100)"><path d="M' + (v ? 166 : 168) + ' 96.800 196 100 ' + (v ? 166 : 168) + ' 103.200z" fill="' + (v ? '#c22a1c' : '#fff') + '"/></g>';
+}
+/* Still pictures, painted once: wood grain and a few stars */
+var backed = {};
+function backdrop(){
+  var n = P.theme; if (backed[n]) return; backed[n] = true; var seed = 11, rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  var c = document.createElement('canvas'), x = c.getContext('2d'), i, j;
+  if (n === 'vintage') { c.width = 900; c.height = 560; x.fillStyle = '#2b170c'; x.fillRect(0, 0, 900, 560);
+    for (i = 0; i < 260; i++) { var y = rnd() * 560, a = .03 + rnd() * .09, sw = 2 + rnd() * 9, ph = rnd() * 6; x.strokeStyle = rnd() < .5 ? 'rgba(150,88,42,' + a + ')' : 'rgba(10,4,0,' + a * 1.6 + ')'; x.lineWidth = .6 + rnd() * 2.6; x.beginPath(); for (j = 0; j <= 900; j += 30) x.lineTo(j, y + sw * Math.sin(j / 210 + ph) + sw * .4 * Math.sin(j / 70 + ph * 2)); x.stroke(); }
+    setVars({ '--wood':'url(' + c.toDataURL('image/jpeg', .85) + ')' }); }
+  if (n === 'space') { c.width = 1280; c.height = 300; for (i = 0; i < 130; i++) { var d = Math.pow(rnd(), 1.5); x.fillStyle = 'rgba(224,234,255,' + ((.25 + rnd() * .65) * (1 - d)).toFixed(2) + ')'; x.beginPath(); x.arc(rnd() * 1280, d * 270, .4 + rnd() * .9, 0, 7); x.fill(); } setVars({ '--dust':'url(' + c.toDataURL() + ')' }); }
+}
+/* Moving scenes along the bottom edge, drawn about 20 times a second. They stay below the numbers. */
+var SCENES = {
+  neon:function(x, w, h, t, clock){
+    var y = h * (clock ? .33 : .44), i, g, R = h * .31;
+    if (clock) { g = x.createLinearGradient(0, y - R, 0, y); g.addColorStop(0, '#ffe08a'); g.addColorStop(.5, '#ff8a6a'); g.addColorStop(1, '#ff3fa8'); x.save(); x.beginPath(); x.rect(0, 0, w, y); x.clip(); x.fillStyle = 'rgba(255,90,180,.16)'; x.beginPath(); x.arc(w / 2, y, R * 1.35, 0, 7); x.fill(); x.fillStyle = g; x.beginPath(); x.arc(w / 2, y, R, 0, 7); x.fill();
+      x.globalCompositeOperation = 'destination-out'; for (i = 0; i < 5; i++) x.fillRect(w / 2 - R, y - R * (.08 + i * .15), R * 2, R * (.055 - i * .008)); x.restore(); }
+    g = x.createLinearGradient(0, y, 0, h); g.addColorStop(0, '#3a0d5e'); g.addColorStop(1, '#12042a'); x.fillStyle = g; x.fillRect(0, y, w, h - y);
+    x.lineWidth = 1.6; var p = t * .22 % 1; for (i = 0; i < 12; i++) { var z = (i + p) / 12; x.strokeStyle = 'rgba(255,110,220,' + (.15 + .7 * z).toFixed(2) + ')'; x.beginPath(); x.moveTo(0, y + (h - y) * z * z); x.lineTo(w, y + (h - y) * z * z); x.stroke(); }
+    x.strokeStyle = 'rgba(120,150,255,.5)'; for (i = -14; i <= 14; i++) { x.beginPath(); x.moveTo(w / 2 + i * w * .026, y); x.lineTo(w / 2 + i * w * .17, h); x.stroke(); }
+    x.strokeStyle = '#ffb0ea'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); },
+  space:function(x, w, h, t, clock){
+    var y = h * (clock ? .34 : .52), R = w * 1.25, cy = y + R, g = x.createRadialGradient(w / 2, cy, R - 2, w / 2, cy, R + h * .3), i; g.addColorStop(0, 'rgba(110,170,255,.75)'); g.addColorStop(.12, 'rgba(80,130,255,.32)'); g.addColorStop(1, 'rgba(60,90,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    g = x.createLinearGradient(0, y, 0, h); g.addColorStop(0, '#16336e'); g.addColorStop(.16, '#0a1a40'); g.addColorStop(1, '#040a1c'); x.fillStyle = g; x.beginPath(); x.arc(w / 2, cy, R, 0, 7); x.fill();
+    var drift = t * .0035; for (i = 0; i < 150; i++) { var q = (i * .61803 + Math.sin(i * 9.1) * .11 + drift) % 1, k = (i * .37 + Math.sin(i * 3.7) * .2 + 1) % 1, X = q * w, Y = cy - Math.sqrt(R * R - Math.pow(X - w / 2, 2)) + h * (.07 + k * .6); x.fillStyle = 'rgba(255,' + (200 + i % 40) + ',140,' + (.2 + .5 * Math.abs(Math.sin(i * 5.3))).toFixed(2) + ')'; x.fillRect(X, Y, 1 + i % 3 * .7, 1 + i % 2 * .7); }
+    var u = t / 46 % 1.3 - .15, sx = u * w, sy = cy - Math.sqrt(Math.max(0, R * R - Math.pow(sx - w / 2, 2))) - h * .09; g = x.createRadialGradient(sx, sy, 0, sx, sy, 9); g.addColorStop(0, '#fff'); g.addColorStop(.3, 'rgba(190,220,255,.7)'); g.addColorStop(1, 'rgba(160,200,255,0)'); x.fillStyle = g; x.fillRect(sx - 10, sy - 10, 20, 20); },
+  cockpit:function(x, w, h, t, clock){
+    if (!clock) return; var sec = Date.now() / 1000 % 60 - 0, W = w * .74, L = (w - W) / 2, y = h * .5, H = h * .4, px = W / 24, i;
+    x.fillStyle = '#0b0b0a'; x.fillRect(L, y, W, H); x.strokeStyle = '#4b4331'; x.lineWidth = 2; x.strokeRect(L, y, W, H); x.save(); x.beginPath(); x.rect(L, y, W, H); x.clip(); x.textAlign = 'center'; x.font = '700 ' + Math.round(H * .34) + 'px RedHat,sans-serif';
+    for (i = Math.floor(sec) - 13; i <= sec + 13; i++) { var X = w / 2 + (i - sec) * px, n = (i + 60) % 60, big = n % 5 === 0; x.strokeStyle = big ? '#ffba48' : '#8a6a34'; x.lineWidth = big ? 3 : 1.6; x.beginPath(); x.moveTo(X, y); x.lineTo(X, y + H * (big ? .32 : .18)); x.stroke(); if (big) { x.fillStyle = '#ffe2b0'; x.fillText(n, X, y + H * .8); } } x.restore();
+    x.fillStyle = '#fff'; x.beginPath(); x.moveTo(w / 2 - 10, y - 12); x.lineTo(w / 2 + 10, y - 12); x.lineTo(w / 2, y + 5); x.fill(); }
+};
+var playing = false, lastScene = 0;
+function play(){ if (!playing) { playing = true; requestAnimationFrame(scene); } }
+function scene(now){
+  var f = SCENES[P.theme]; if (!f) { playing = false; return; }
+  requestAnimationFrame(scene); if (!visible || now - lastScene < 48) return; lastScene = now;
+  var c = $('scene'); if (!c.clientWidth) return; if (c.width !== c.clientWidth || c.height !== c.clientHeight) { c.width = c.clientWidth; c.height = c.clientHeight; }
+  var x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); f(x, c.width, c.height, Date.now() / 1000 % 86400, document.body.classList.contains('clocked'));
+}
+function arc(frac){ var L = 2 * Math.PI * 88 * .75, f = Math.max(0.001, Math.min(1, frac)) * L; return '<svg viewBox="0 0 200 184" aria-hidden="true"><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(135 100 100)"><circle cx="100" cy="100" r="88" stroke="#29292c" stroke-dasharray="' + L + ' 999"/>' + (frac > 0 ? '<circle class="draw" style="--len:' + f + '" cx="100" cy="100" r="88" stroke="var(--acc)" stroke-dasharray="' + f + ' 999"/>' : '') + '</g>' + (P.theme === 'blueprint' ? drafting() : P.theme === 'cockpit' || P.theme === 'vintage' ? gauge(frac) : P.theme === 'space' ? '<g class="moon"><circle cx="100" cy="12" r="7" fill="#fff"/><circle cx="100" cy="12" r="12" fill="#a6caff" opacity=".25"/></g>' : P.theme === 'aurora' ? '<defs><linearGradient id="aur"><stop offset="0" stop-color="#8ef0c8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>' : '') + '</svg>'; }
 function chargeLine(){ var c = part('charge_state'); return c.charging_state === 'Charging' ? 'Charging to ' + (c.charge_limit_soc || 100) + '%, ' + (c.minutes_to_full_charge ? 'ready at ' + readyAt() : 'almost done') : c.charging_state === 'Complete' ? 'Finished charging' : plugged() ? 'Plugged in, not charging' : 'Not plugged in'; }
 function draw(){
   var f = document.activeElement && document.activeElement.getAttribute('data-act'), top = $('main').scrollTop, keep = $('token') && $('token').value, caret = $('token') ? $('token').selectionStart : 0;
@@ -583,7 +672,7 @@ function alertStrip(){
   return '<div class="alert" role="alert">' + ico('alerts') + '<div class="txt"><b>' + esc(a.title) + '</b><span>' + esc(a.text) + '</span></div>' + (a.act ? '<button data-act="' + a.act[0] + '" class="hot"' + (S.busy[a.act[0]] ? ' disabled' : '') + '>' + a.act[1] + '</button>' : '') + (L.length > 1 ? '<button data-tab="alerts">' + (L.length - 1) + ' more</button>' : '') + '<button data-gone="' + a.id + '">Dismiss</button></div>';
 }
 /* ---- look: colors, daylight, night dimming, clock ---- */
-var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'], beacon:['Beacon','134,232,244','84,190,208','3,34,42','14,78,92','20,120,140'] };
+var THEMES = { lavender:['Lavender','201,182,242','169,147,221','27,20,48','74,61,112','109,88,168'], ice:['Ice','165,216,245','116,180,220','10,32,46','36,80,106','52,110,150'], mint:['Mint','160,228,192','110,190,148','10,38,24','34,86,58','44,124,82'], rose:['Rose','246,170,190','222,130,154','54,14,28','118,44,68','160,64,92'], gold:['Gold','244,208,138','216,174,94','48,32,6','104,76,24','152,112,40'], blueprint:['Blueprint','218,236,255','150,196,242','8,36,78','40,82,134','74,134,204'], aurora:['Aurora','142,240,200','86,204,168','4,38,32','18,86,70','124,92,214'], beacon:['Beacon','134,232,244','84,190,208','3,34,42','14,78,92','20,120,140'], neon:['Neon','255,138,220','222,92,190','52,6,48','120,26,104','128,64,226'], cockpit:['Cockpit','255,186,72','224,152,40','40,22,0','104,66,8','168,104,14'], carbon:['Carbon','218,224,232','172,180,192','18,20,24','66,72,82','104,112,124'], vintage:['Vintage','244,228,196','216,192,148','44,26,14','110,76,48','150,96,52'], space:['Space','166,202,255','118,164,236','8,18,48','34,60,120','62,90,196'] };
 var P = { theme:'lavender', clock:true, dim:true, nightSentry:false };
 try { Object.assign(P, JSON.parse(store.get('look')) || {}); } catch(e){}
 if (!THEMES[P.theme]) P.theme = 'lavender'; // a color that has since been removed
@@ -598,7 +687,9 @@ function paint(){
   if (P.theme === 'blueprint') g = h >= 20 || h < 5 ? ['20,66,128', '14,50,104'] : ['56,122,200', '72,146,214'];
   if (P.theme === 'aurora') { g = ['40,190,140', '112,78,214']; aurora(); lights(); }
   if (P.theme === 'beacon') { g = ['0,128,150', '0,84,120']; speak(); }
-  ['blueprint','aurora','beacon'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
+  var look = { neon:['168,40,190','84,40,200'], cockpit:['60,44,16','24,24,22'], carbon:['70,76,86','52,58,68'], vintage:['150,92,44','96,54,24'], space:['30,52,130','66,36,120'] }[P.theme];
+  if (look) { g = look; backdrop(); if (SCENES[P.theme]) play(); }
+  ['blueprint','aurora','beacon','neon','cockpit','carbon','vintage','space'].forEach(function(n){ document.body.classList.toggle(n, P.theme === n); });
   setVars({ '--g1':g[0], '--g2':g[1] });
   $('dim').className = P.dim && (h >= 22 || h < 6.5) && Date.now() - S.touched > 60000 ? 'on' : '';
 }
